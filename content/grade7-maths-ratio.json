@@ -1,0 +1,151 @@
+{
+  "version": "g7math-ratio-v1",
+  "grade": 7,
+  "subject": "Maths",
+  "suggestions": ["What does 1 : 3 mean?", "What does percent mean?", "How do I work out a 10% discount?"],
+  "chapter": {
+    "id": "g7-math-ratio",
+    "title": "Ratio and percentage",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "ratio-p1",
+        "topicId": "ratio-t1",
+        "title": "Comparing with ratio",
+        "paragraphs": [
+          "A mason mixes 1 bucket of cement with 3 buckets of sand. We say the ratio of cement to sand is 1 to 3, written 1 : 3.",
+          "A ratio compares two amounts of the same kind by division.",
+          "The order matters. Cement to sand is 1 : 3, but sand to cement is 3 : 1."
+        ]
+      },
+      {
+        "id": "ratio-p2",
+        "topicId": "ratio-t2",
+        "title": "Simplest form of a ratio",
+        "paragraphs": [
+          "A class has 10 girls and 15 boys. The ratio of girls to boys is 10 : 15.",
+          "Like fractions, we can divide both parts by the same number. 10 ÷ 5 = 2 and 15 ÷ 5 = 3, so 10 : 15 = 2 : 3.",
+          "To compare amounts, they must be in the same unit. To compare 50 paise with ₹1, first change ₹1 into 100 paise. The ratio is 50 : 100, which is 1 : 2."
+        ],
+        "example": {
+          "problem": "Write 12 : 18 in its simplest form.",
+          "steps": ["Find a number that divides both 12 and 18. The number 6 divides both.", "12 ÷ 6 = 2 and 18 ÷ 6 = 3."],
+          "answer": "12 : 18 = 2 : 3"
+        }
+      },
+      {
+        "id": "ratio-p3",
+        "topicId": "ratio-t3",
+        "title": "Percent means out of 100",
+        "paragraphs": [
+          "Percent means out of 100. The sign for percent is %.",
+          "If 45 out of 100 children in a school walk to school, then 45% of them walk.",
+          "To change a fraction into a percent, multiply it by 100. 1/4 × 100 = 25, so 1/4 = 25%.",
+          "50% is one half, and 25% is one quarter."
+        ],
+        "example": {
+          "problem": "Asha scored 18 out of 20 in a test. What percent is that?",
+          "steps": ["Write it as a fraction: 18/20.", "Multiply by 100: 18/20 × 100 = 90."],
+          "answer": "Asha scored 90%."
+        }
+      },
+      {
+        "id": "ratio-p4",
+        "topicId": "ratio-t4",
+        "title": "Percent in the market",
+        "paragraphs": [
+          "A shopkeeper gives a 10% discount on a ₹200 shirt. 10% of 200 is 20, so the shirt now costs ₹180.",
+          "A farmer spends ₹500 on seeds and sells the crop for ₹600. The profit is ₹100. The profit percent is 100 out of 500, which is 20%.",
+          "Profit percent is always found on the cost price, the money spent at the start."
+        ],
+        "example": {
+          "problem": "Find 20% of ₹350.",
+          "steps": ["20% means 20/100.", "20/100 × 350 = 70."],
+          "answer": "20% of ₹350 is ₹70."
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "ratio-t1",
+      "pageId": "ratio-p1",
+      "title": "What a ratio is",
+      "keySentence": "A ratio compares two amounts of the same kind by division.",
+      "checks": [
+        { "id": "ratio-t1c1", "q": "1 bucket of cement and 3 buckets of sand. The ratio of cement to sand is…", "options": ["3 : 1", "1 : 3", "1 : 4"], "answer": 1 },
+        { "id": "ratio-t1c2", "q": "Does the order of a ratio matter?", "options": ["Yes", "No", "Only for big numbers"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "ratio-t1p1", "q": "A ratio compares two amounts by…", "options": ["addition", "division", "guessing"], "answer": 1 },
+        { "id": "ratio-t1p2", "q": "With 1 bucket of cement and 3 of sand, the ratio of sand to cement is…", "options": ["3 : 1", "1 : 3", "4 : 1"], "answer": 0 },
+        { "id": "ratio-t1p3", "q": "2 cups of rice and 1 cup of dal. Rice to dal is…", "options": ["1 : 2", "3 : 1", "2 : 1"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "A ratio compares two amounts of the same kind. 1 bucket of cement to 3 buckets of sand is 1 : 3. The order matters: sand to cement is 3 : 1.",
+        "analogy": "For khichdi, Amma may use 2 cups of rice for every 1 cup of dal. That is a ratio of 2 : 1. Double it to 4 cups and 2 cups and it still tastes the same.",
+        "remember": "A ratio compares two amounts. Keep the order right."
+      }
+    },
+    {
+      "id": "ratio-t2",
+      "pageId": "ratio-p2",
+      "title": "Simplifying ratios",
+      "keySentence": "To compare amounts, they must be in the same unit.",
+      "checks": [
+        { "id": "ratio-t2c1", "q": "What is 10 : 15 in simplest form?", "options": ["2 : 3", "1 : 5", "3 : 2"], "answer": 0 },
+        { "id": "ratio-t2c2", "q": "What is the ratio of 50 paise to ₹1?", "options": ["50 : 1", "1 : 2", "2 : 1"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "ratio-t2p1", "q": "What is 12 : 18 in simplest form?", "options": ["6 : 9", "3 : 2", "2 : 3"], "answer": 2 },
+        { "id": "ratio-t2p2", "q": "Before comparing 1 metre and 50 cm, we should…", "options": ["change them to the same unit", "add them", "ignore the units"], "answer": 0 },
+        { "id": "ratio-t2p3", "q": "What is 4 : 8 in simplest form?", "options": ["2 : 4", "1 : 2", "4 : 1"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "To simplify a ratio, divide both parts by the same number. 10 : 15 becomes 2 : 3 when we divide by 5. Before comparing, make sure both amounts are in the same unit.",
+        "analogy": "You cannot fairly compare 50 paise with ₹1 until both are in paise. ₹1 is 100 paise, so it is 50 : 100, which is 1 : 2. Like comparing grain only after using the same measure.",
+        "remember": "Same unit first, then divide both parts by the same number."
+      }
+    },
+    {
+      "id": "ratio-t3",
+      "pageId": "ratio-p3",
+      "title": "Percentage",
+      "keySentence": "Percent means out of 100.",
+      "checks": [
+        { "id": "ratio-t3c1", "q": "What does 45% mean?", "options": ["45 out of 100", "45 out of 10", "4 out of 5"], "answer": 0 },
+        { "id": "ratio-t3c2", "q": "Asha scored 18 out of 20. What percent is that?", "options": ["18%", "90%", "38%"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "ratio-t3p1", "q": "1/4 as a percent is…", "options": ["4%", "40%", "25%"], "answer": 2 },
+        { "id": "ratio-t3p2", "q": "50% is the same as…", "options": ["one half", "one quarter", "all of it"], "answer": 0 },
+        { "id": "ratio-t3p3", "q": "To change a fraction into a percent, multiply it by…", "options": ["10", "100", "1000"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Percent means out of 100. 45% means 45 out of every 100. To change a fraction into a percent, multiply it by 100. So 1/4 = 25%, and 1/2 = 50%.",
+        "analogy": "Imagine 100 children in the school ground. If 45 of them walked to school, that is 45%. Percent is just counting out of a group of 100.",
+        "remember": "Percent: out of 100. Fraction × 100 gives a percent."
+      }
+    },
+    {
+      "id": "ratio-t4",
+      "pageId": "ratio-p4",
+      "title": "Discount and profit",
+      "keySentence": "Profit percent is always found on the cost price, the money spent at the start.",
+      "checks": [
+        { "id": "ratio-t4c1", "q": "A ₹200 shirt has a 10% discount. What does it cost now?", "options": ["₹190", "₹180", "₹20"], "answer": 1 },
+        { "id": "ratio-t4c2", "q": "Profit percent is found on the…", "options": ["selling price", "cost price", "discount"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "ratio-t4p1", "q": "What is 20% of ₹350?", "options": ["₹70", "₹35", "₹20"], "answer": 0 },
+        { "id": "ratio-t4p2", "q": "Seeds cost ₹500 and the crop sold for ₹600. The profit percent is…", "options": ["100%", "10%", "20%"], "answer": 2 },
+        { "id": "ratio-t4p3", "q": "What is 10% of ₹50?", "options": ["₹10", "₹5", "₹500"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "A 10% discount on ₹200 is ₹20 off, so you pay ₹180. Profit percent compares the profit with the cost price, the money spent at the start.",
+        "analogy": "A farmer spends ₹500 and earns ₹600, so ₹100 is profit. Out of every ₹100 he spent, he earned ₹20 extra. That is a 20% profit.",
+        "remember": "Discount comes off the price. Profit percent uses the cost price."
+      }
+    }
+  ]
+}

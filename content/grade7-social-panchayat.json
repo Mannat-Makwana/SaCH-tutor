@@ -1,0 +1,135 @@
+{
+  "version": "g7ss-panchayat-v1",
+  "grade": 7,
+  "subject": "Social Science",
+  "suggestions": ["Who is in the Gram Sabha?", "Who chooses the sarpanch?", "Where does panchayat money come from?"],
+  "chapter": {
+    "id": "g7-ss-panchayat",
+    "title": "How a gram panchayat works",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "pan-p1",
+        "topicId": "pan-t1",
+        "title": "Government close to home",
+        "paragraphs": [
+          "India has government at many levels: for the whole country, for each state, and for each village or town.",
+          "In villages, local government is called the Panchayati Raj. It lets people decide many things about their own village.",
+          "The panchayat looks after things like village roads, drains, street lights, drinking water and keeping the village clean."
+        ]
+      },
+      {
+        "id": "pan-p2",
+        "topicId": "pan-t2",
+        "title": "The Gram Sabha",
+        "paragraphs": [
+          "Every adult in the village who is 18 years or older and whose name is on the voters' list is a member of the Gram Sabha.",
+          "The Gram Sabha meets to discuss the village's needs and to check the work of the panchayat. It can ask how money was spent.",
+          "When many people come to Gram Sabha meetings, the panchayat has to listen to them."
+        ]
+      },
+      {
+        "id": "pan-p3",
+        "topicId": "pan-t3",
+        "title": "The Gram Panchayat and the sarpanch",
+        "paragraphs": [
+          "The village is divided into wards. The people of each ward elect a member called a panch.",
+          "The people of the whole village also elect a head, called the sarpanch or pradhan. The panchs and the sarpanch together form the Gram Panchayat.",
+          "They are elected for five years. Some seats are kept for women, and for Scheduled Castes and Scheduled Tribes, so that everyone has a voice."
+        ]
+      },
+      {
+        "id": "pan-p4",
+        "topicId": "pan-t4",
+        "title": "Money and the three levels",
+        "paragraphs": [
+          "The Gram Panchayat collects some taxes, like house tax and water tax. It also gets money from the state and central governments for schemes.",
+          "A village may use this money to build a school room, dig a well or repair a road.",
+          "Above the Gram Panchayat are the Panchayat Samiti at the block level and the Zila Parishad at the district level. These three levels together make the Panchayati Raj."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "pan-t1",
+      "pageId": "pan-p1",
+      "title": "Local government",
+      "keySentence": "In villages, local government is called the Panchayati Raj.",
+      "checks": [
+        { "id": "pan-t1c1", "q": "What is local government in villages called?", "options": ["Parliament", "Panchayati Raj", "The High Court"], "answer": 1 },
+        { "id": "pan-t1c2", "q": "Which of these does a panchayat look after?", "options": ["Village roads and drains", "The army", "Train timetables"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "pan-t1p1", "q": "Panchayati Raj lets people…", "options": ["decide things about their own village", "make laws for the whole world", "choose the cricket team"], "answer": 0 },
+        { "id": "pan-t1p2", "q": "At which levels does India have government?", "options": ["Only for the whole country", "Country, state and village or town", "Only the village"], "answer": 1 },
+        { "id": "pan-t1p3", "q": "Who would fix a broken street light in a village?", "options": ["The panchayat", "The Prime Minister", "A school teacher"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "India has government for the country, for each state and for each village or town. In villages, local government is the Panchayati Raj. It looks after roads, drains, water, lights and cleanliness.",
+        "analogy": "A big joint family has elders who decide for the whole family, but each household also decides its own daily matters. The panchayat is the village deciding its own daily matters.",
+        "remember": "Panchayati Raj: villages decide their own local matters."
+      }
+    },
+    {
+      "id": "pan-t2",
+      "pageId": "pan-p2",
+      "title": "Gram Sabha",
+      "keySentence": "The Gram Sabha meets to discuss the village's needs and to check the work of the panchayat.",
+      "checks": [
+        { "id": "pan-t2c1", "q": "Who is a member of the Gram Sabha?", "options": ["Only the sarpanch", "Every adult 18 or older on the voters' list", "Only children"], "answer": 1 },
+        { "id": "pan-t2c2", "q": "What does the Gram Sabha do?", "options": ["Discusses village needs and checks the panchayat's work", "Runs the railways", "Prints money"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "pan-t2p1", "q": "Can the Gram Sabha ask how money was spent?", "options": ["No", "Only once in ten years", "Yes"], "answer": 2 },
+        { "id": "pan-t2p2", "q": "To be in the Gram Sabha, a person must be at least…", "options": ["12 years old", "18 years old", "60 years old"], "answer": 1 },
+        { "id": "pan-t2p3", "q": "Why should many people attend Gram Sabha meetings?", "options": ["So the panchayat listens to them", "To get free food", "There is no reason"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "All adults of the village who are 18 or older and on the voters' list form the Gram Sabha. It meets to talk about what the village needs and to check what the panchayat has done and spent.",
+        "analogy": "When the whole mohalla sits together under the big tree to discuss a problem, everyone's voice is heard. The Gram Sabha is that meeting of all adults, and the panchayat must answer to it.",
+        "remember": "Gram Sabha: all village adults, checking the panchayat."
+      }
+    },
+    {
+      "id": "pan-t3",
+      "pageId": "pan-p3",
+      "title": "Panchs and the sarpanch",
+      "keySentence": "The panchs and the sarpanch together form the Gram Panchayat.",
+      "checks": [
+        { "id": "pan-t3c1", "q": "Who is the head of the Gram Panchayat?", "options": ["The sarpanch", "The postman", "The District Collector"], "answer": 0 },
+        { "id": "pan-t3c2", "q": "For how long is the Gram Panchayat elected?", "options": ["One year", "Five years", "For life"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "pan-t3p1", "q": "A member elected from a ward is called a…", "options": ["panch", "judge", "minister"], "answer": 0 },
+        { "id": "pan-t3p2", "q": "Why are some seats kept for women, and for SC and ST groups?", "options": ["So that everyone has a voice", "To make meetings longer", "Because others cannot vote"], "answer": 0 },
+        { "id": "pan-t3p3", "q": "Who elects the sarpanch?", "options": ["The state's Chief Minister", "The people of the village", "The school children"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Each ward of the village elects a panch. The whole village elects the sarpanch. Together they are the Gram Panchayat, elected for five years. Some seats are kept for women, SC and ST groups.",
+        "analogy": "In a school, each class may choose a monitor, and the whole school chooses a head student. The panchs are like class monitors, and the sarpanch is like the head student.",
+        "remember": "Panchs plus sarpanch make the Gram Panchayat, for five years."
+      }
+    },
+    {
+      "id": "pan-t4",
+      "pageId": "pan-p4",
+      "title": "Panchayat money and levels",
+      "keySentence": "These three levels together make the Panchayati Raj.",
+      "checks": [
+        { "id": "pan-t4c1", "q": "Which is a tax the Gram Panchayat may collect?", "options": ["House tax", "Air ticket tax", "Railway tax"], "answer": 0 },
+        { "id": "pan-t4c2", "q": "What is the Panchayati Raj body at the district level?", "options": ["Gram Sabha", "Zila Parishad", "Lok Sabha"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "pan-t4p1", "q": "The Panchayat Samiti works at the…", "options": ["block level", "village ward only", "national level"], "answer": 0 },
+        { "id": "pan-t4p2", "q": "How many levels make the Panchayati Raj?", "options": ["Two", "Five", "Three"], "answer": 2 },
+        { "id": "pan-t4p3", "q": "Which might a village use panchayat money for?", "options": ["Repairing a road", "Buying a private car for the sarpanch", "Nothing"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "The Gram Panchayat gets money from taxes, like house tax, and from government schemes. It uses it for wells, roads and schools. The three levels are Gram Panchayat, Panchayat Samiti and Zila Parishad.",
+        "analogy": "Think of three steps on a ladder: village at the bottom, block in the middle, district at the top. Each step helps the one below it.",
+        "remember": "Village, block, district: three levels of Panchayati Raj."
+      }
+    }
+  ]
+}

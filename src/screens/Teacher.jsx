@@ -8,6 +8,7 @@ const fmt = (s) => (s == null ? 'none yet' : s < 60 ? `${Math.round(s)}s` : `${M
 export default function Teacher({ go }) {
   const session = getTeacher();
   const [code, setCode] = useState(session?.classes?.[0]?.code || '');
+  const [chapterId, setChapterId] = useState('');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -22,20 +23,20 @@ export default function Teacher({ go }) {
     setLoading(true);
     setError('');
     try {
-      setData(await api(`summary?class=${encodeURIComponent(code)}`, { token: session.token }));
+      setData(await api(`summary?class=${encodeURIComponent(code)}${chapterId ? `&chapter=${encodeURIComponent(chapterId)}` : ''}`, { token: session.token }));
     } catch (e) {
       if (e.status === 401) return logout();
       setError(e.message);
     } finally {
       setLoading(false);
     }
-  }, [code, session, logout]);
+  }, [code, chapterId, session, logout]);
 
   useEffect(() => {
     if (!session) go('teacher-login', {}, { replace: true });
     else load();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [code]);
+  }, [code, chapterId]);
   if (!session) return null;
 
   const setMode = async (timerMode) => {
@@ -60,7 +61,7 @@ export default function Teacher({ go }) {
           <button type="button" className="iconbtn" style={{ color: '#fff' }} aria-label="Refresh" onClick={load} disabled={loading}><Icon name="refresh" /></button>
         </div>
         <h1>Class {data?.class ? `${data.class.grade}${data.class.section}` : code}</h1>
-        <span className="sub">{data ? `${data.readers} readers${data.class?.isDemo ? '' : ' in the last 14 days'}, code ${code}` : 'Loading…'}</span>
+        <span className="sub">{data ? `${data.chapter?.title || 'Chapter'}: ${data.readers} readers${data.class?.isDemo ? '' : ' in the last 14 days'}, code ${code}` : 'Loading…'}</span>
         {session.classes.length > 1 && (
           <div className="tabs" role="group" aria-label="Choose class" style={{ marginTop: 8 }}>
             {session.classes.map((c) => (
@@ -74,9 +75,21 @@ export default function Teacher({ go }) {
 
       <main className="screen tight">
         {error && <p className="error" role="alert">{error}</p>}
+        {data?.chapters && (
+          <div className="field">
+            <label htmlFor="chapter-pick">Chapter</label>
+            <select id="chapter-pick" className="input" value={data.chapter.id} onChange={(e) => setChapterId(e.target.value)}>
+              {data.chapters.map((s) => (
+                <optgroup key={s.id} label={s.name}>
+                  {s.chapters.map((c) => <option key={c.id} value={c.id}>{c.title}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </div>
+        )}
         {data && data.readers === 0 && (
           <section className="panel">
-            <h2 style={{ fontSize: 19 }}>No reading yet</h2>
+            <h2 style={{ fontSize: 19 }}>No reading in this chapter yet</h2>
             <p style={{ fontSize: 15 }}>Share the class code <b>{code}</b> with your students. Their progress appears here as they read.</p>
           </section>
         )}
@@ -99,7 +112,7 @@ export default function Teacher({ go }) {
             <section className="card">
               <table className="ttable">
                 <thead>
-                  <tr><th>Topic</th><th>Quick check</th><th>Practice</th></tr>
+                  <tr><th>Topic</th><th>Quick check</th><th>Practice</th><th>Review</th></tr>
                 </thead>
                 <tbody>
                   {data.topics.map((t) => (
@@ -107,11 +120,12 @@ export default function Teacher({ go }) {
                       <td>{t.title}</td>
                       <td>{t.checkPct == null ? '–' : `${t.checkPct}%`}</td>
                       <td>{t.practicePct == null ? '–' : `${t.practicePct}%`}</td>
+                      <td>{t.reviewPct == null ? '–' : `${t.reviewPct}%`}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <span className="tiny muted">Quick check: right on the first try. Practice: right answers after extra help.</span>
+              <span className="tiny muted">Quick check: right on the first try. Practice: right answers after extra help. Review: the chapter-end questions.</span>
             </section>
 
             <div className="stats">

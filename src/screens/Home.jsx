@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Avatar, Icon, StitchPath, TopBar } from '../components/ui.jsx';
-import { content, pages } from '../lib/content.js';
+import { SUBJECT_ICON, chapterOr, chapterStats, subjects } from '../lib/content.js';
 import { api } from '../lib/api.js';
-import { getProgress, saveProfile } from '../lib/store.js';
+import { getProgress, lastChapterOf, lastPageIn, saveProfile } from '../lib/store.js';
 
 export default function Home({ profile, setProfile, go }) {
   const [progress] = useState(() => getProgress(profile?.studentId));
@@ -28,9 +28,16 @@ export default function Home({ profile, setProfile, go }) {
   }, [profile, go]);
   if (!profile) return null;
 
-  const read = pages.map((p) => Boolean(progress.pagesRead[p.id]));
-  const readCount = read.filter(Boolean).length;
-  const current = Math.min(progress.lastPage || 0, pages.length - 1);
+  const lastId = lastChapterOf(progress);
+  const last = chapterOr(lastId);
+  // Finished the last chapter? Offer the next unfinished one in the same subject.
+  const upNext = chapterStats(last, progress).finished
+    ? subjects.find((s) => s.id === last.subjectId).chapters.find((c) => !chapterStats(c, progress).finished)
+    : null;
+  const chapter = upNext || last;
+  const st = chapterStats(chapter, progress);
+  const current = Math.min(lastPageIn(progress, chapter.id), st.total - 1);
+  const started = Boolean(lastId);
 
   return (
     <>
@@ -40,32 +47,41 @@ export default function Home({ profile, setProfile, go }) {
           <Avatar id={profile.avatar} size={52} />
           <div>
             <h1>Hello, {profile.firstName}</h1>
-            <p className="muted small">{readCount === 0 ? 'Ready to start your chapter?' : readCount === pages.length ? 'You read the whole chapter!' : `You have read ${readCount} of ${pages.length} pages.`}</p>
+            <p className="muted small">{started ? 'Pick up where you left off.' : 'Ready to start reading?'}</p>
           </div>
         </div>
 
-        <section className="card" aria-label="Your chapter">
-          <span className="chip mitti" style={{ alignSelf: 'flex-start' }}>{content.subject}</span>
-          <h2>{content.chapter.title}</h2>
-          <StitchPath total={pages.length} current={current} done={read} />
-          <p className="small muted">Page {current + 1}: {pages[current].title}</p>
-          <button type="button" className="btn primary" onClick={() => go('reader', { page: current })}>
-            {readCount === 0 ? 'Start reading' : 'Continue reading'}
+        <section className="card" aria-label={upNext ? 'Up next' : started ? 'Continue reading' : 'Start here'}>
+          <span className="chip mitti" style={{ alignSelf: 'flex-start' }}>{upNext ? 'Up next: ' : ''}{chapter.subjectName}, chapter {chapter.number}</span>
+          <h2>{chapter.chapter.title}</h2>
+          <StitchPath total={st.total} current={current} done={st.read} />
+          <p className="small muted">Page {current + 1}: {chapter.chapter.pages[current].title}</p>
+          <button type="button" className="btn primary" onClick={() => go('reader', { chapter: chapter.id, page: current })}>
+            {st.readCount === 0 ? 'Start reading' : 'Continue reading'}
           </button>
         </section>
 
-        <button type="button" className="btn" onClick={() => go('doubt', {})}>
-          <Icon name="chat" size={20} /> Ask a doubt
-        </button>
-
-        <section className="stack" aria-label="Other subjects">
-          {['Maths', 'Social Science'].map((s) => (
-            <div key={s} className="card" style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', opacity: 0.75 }}>
-              <span>{s}</span>
-              <span className="chip soft">Coming soon</span>
-            </div>
-          ))}
+        <section className="stack" aria-label="Subjects" style={{ gap: 10 }}>
+          <h2 style={{ fontSize: 19 }}>Your subjects</h2>
+          {subjects.map((s) => {
+            const done = s.chapters.filter((c) => chapterStats(c, progress).finished).length;
+            const begun = s.chapters.filter((c) => chapterStats(c, progress).readCount > 0).length;
+            return (
+              <button key={s.id} type="button" className="subject-row" onClick={() => go('subject', { subject: s.id })}>
+                <span className={`subject-icon ${s.id}`}><Icon name={SUBJECT_ICON[s.id]} size={24} /></span>
+                <span className="subject-text">
+                  <b>{s.name}</b>
+                  <span className="small muted">{s.chapters.length} chapters{begun ? `, ${done} finished` : ''}</span>
+                </span>
+                <Icon name="next" size={20} />
+              </button>
+            );
+          })}
         </section>
+
+        <button type="button" className="btn" onClick={() => go('doubt', { chapter: chapter.id })}>
+          <Icon name="chat" size={20} /> Ask a doubt about this chapter
+        </button>
       </main>
     </>
   );

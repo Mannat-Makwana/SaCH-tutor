@@ -1,0 +1,151 @@
+{
+  "version": "g7math-fractions-v1",
+  "grade": 7,
+  "subject": "Maths",
+  "suggestions": ["What is a denominator?", "How do I add 1/2 and 1/4?", "How do I find 2/3 of 12?"],
+  "chapter": {
+    "id": "g7-math-fractions",
+    "title": "Fractions in daily life",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "frac-p1",
+        "topicId": "frac-t1",
+        "title": "Parts of a whole",
+        "paragraphs": [
+          "Amma breaks a roti into 4 equal pieces. Each piece is one fourth of the roti, written 1/4.",
+          "In a fraction, the bottom number is the denominator. It tells how many equal parts the whole is cut into.",
+          "The top number is the numerator. It tells how many of those parts we take.",
+          "If you eat 3 of the 4 pieces, you have eaten 3/4 of the roti."
+        ]
+      },
+      {
+        "id": "frac-p2",
+        "topicId": "frac-t2",
+        "title": "Equivalent fractions",
+        "paragraphs": [
+          "Half a roti and two quarters of a roti are the same amount. So 1/2 = 2/4. Fractions that show the same amount are called equivalent fractions.",
+          "To get an equivalent fraction, multiply or divide the top and the bottom by the same number.",
+          "A fraction is in its simplest form when no number except 1 divides both the top and the bottom."
+        ],
+        "example": {
+          "problem": "Write 6/8 in its simplest form.",
+          "steps": ["Find a number that divides both 6 and 8. The number 2 divides both.", "6 ÷ 2 = 3 and 8 ÷ 2 = 4.", "No number except 1 divides both 3 and 4, so we stop."],
+          "answer": "6/8 = 3/4"
+        }
+      },
+      {
+        "id": "frac-p3",
+        "topicId": "frac-t3",
+        "title": "Adding fractions",
+        "paragraphs": [
+          "When the denominators are the same, add the numerators and keep the denominator. So 2/7 + 3/7 = 5/7.",
+          "When the denominators are different, first change the fractions so that they have the same denominator.",
+          "For 1/2 + 1/4, change 1/2 into 2/4. Then 2/4 + 1/4 = 3/4."
+        ],
+        "example": {
+          "problem": "Seema walks 1/3 km to the well and then 1/6 km to the field. How far does she walk?",
+          "steps": ["We need 1/3 + 1/6.", "Change 1/3 into 2/6 by multiplying the top and bottom by 2.", "2/6 + 1/6 = 3/6, and 3/6 in simplest form is 1/2."],
+          "answer": "She walks 1/2 km."
+        }
+      },
+      {
+        "id": "frac-p4",
+        "topicId": "frac-t4",
+        "title": "A fraction of a quantity",
+        "paragraphs": [
+          "To find a fraction of a number, divide by the denominator and multiply by the numerator.",
+          "A farmer has 12 goats. 1/3 of them are white. 12 ÷ 3 = 4, so 4 goats are white.",
+          "To find 2/3 of 12, first find 1/3 of 12, which is 4. Then 2 × 4 = 8."
+        ],
+        "example": {
+          "problem": "A sack has 20 kg of rice. 3/4 of it is used. How much rice is used?",
+          "steps": ["Divide by the denominator: 20 ÷ 4 = 5. So 1/4 of the sack is 5 kg.", "Multiply by the numerator: 3 × 5 = 15."],
+          "answer": "15 kg of rice is used."
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "frac-t1",
+      "pageId": "frac-p1",
+      "title": "Numerator and denominator",
+      "keySentence": "It tells how many equal parts the whole is cut into.",
+      "checks": [
+        { "id": "frac-t1c1", "q": "In 3/4, what does the 4 tell us?", "options": ["How many parts we took", "How many equal parts the whole is cut into", "How big the roti is"], "answer": 1 },
+        { "id": "frac-t1c2", "q": "You eat 3 of 4 equal pieces. What fraction did you eat?", "options": ["3/4", "4/3", "1/4"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "frac-t1p1", "q": "The top number of a fraction is called the…", "options": ["denominator", "numerator", "whole"], "answer": 1 },
+        { "id": "frac-t1p2", "q": "A roti is cut into 5 equal pieces. One piece is…", "options": ["1/5", "5/1", "1/4"], "answer": 0 },
+        { "id": "frac-t1p3", "q": "In 2/9, the denominator is…", "options": ["2", "11", "9"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "A fraction shows parts of a whole. The bottom number, the denominator, tells how many equal parts the whole is cut into. The top number, the numerator, tells how many parts we take.",
+        "analogy": "If a jaggery block is cut into 4 equal pieces and you take 3, you have 3/4 of the block. 4 is how it was cut, 3 is how much you took.",
+        "remember": "Bottom: parts in the whole. Top: parts we take."
+      }
+    },
+    {
+      "id": "frac-t2",
+      "pageId": "frac-p2",
+      "title": "Equivalent fractions",
+      "keySentence": "Fractions that show the same amount are called equivalent fractions.",
+      "checks": [
+        { "id": "frac-t2c1", "q": "Which fraction is equal to 1/2?", "options": ["1/4", "2/4", "2/3"], "answer": 1 },
+        { "id": "frac-t2c2", "q": "What is 6/8 in simplest form?", "options": ["3/4", "6/8", "2/3"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "frac-t2p1", "q": "To get an equivalent fraction, we multiply the top and bottom by…", "options": ["different numbers", "the same number", "zero"], "answer": 1 },
+        { "id": "frac-t2p2", "q": "Which is equal to 2/3?", "options": ["4/6", "3/2", "2/6"], "answer": 0 },
+        { "id": "frac-t2p3", "q": "What is 5/10 in simplest form?", "options": ["5/10", "1/5", "1/2"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Equivalent fractions show the same amount. 1/2 is the same as 2/4. To make one, multiply or divide the top and bottom by the same number. Simplest form means you cannot divide any more.",
+        "analogy": "Half a roti is the same food whether it is one big piece or cut into two quarters. 1/2 and 2/4 fill your stomach the same way.",
+        "remember": "Same amount, different numbers: equivalent fractions."
+      }
+    },
+    {
+      "id": "frac-t3",
+      "pageId": "frac-p3",
+      "title": "Adding fractions",
+      "keySentence": "When the denominators are the same, add the numerators and keep the denominator.",
+      "checks": [
+        { "id": "frac-t3c1", "q": "What is 2/7 + 3/7?", "options": ["5/14", "5/7", "6/7"], "answer": 1 },
+        { "id": "frac-t3c2", "q": "What is 1/2 + 1/4?", "options": ["2/6", "3/4", "1/6"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "frac-t3p1", "q": "Before adding 1/3 and 1/6, we should…", "options": ["make the denominators the same", "add the denominators", "multiply the numerators"], "answer": 0 },
+        { "id": "frac-t3p2", "q": "What is 1/5 + 2/5?", "options": ["3/10", "3/5", "2/5"], "answer": 1 },
+        { "id": "frac-t3p3", "q": "What is 1/3 + 1/6?", "options": ["2/9", "1/2", "2/6"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "If the bottom numbers are the same, add the top numbers and keep the bottom. 2/7 + 3/7 = 5/7. If the bottom numbers are different, first make them the same.",
+        "analogy": "2 quarters of a roti plus 1 quarter of a roti is 3 quarters. You only add the pieces. The size of each piece, a quarter, stays the same.",
+        "remember": "Same bottom? Add the tops, keep the bottom."
+      }
+    },
+    {
+      "id": "frac-t4",
+      "pageId": "frac-p4",
+      "title": "Fraction of a number",
+      "keySentence": "To find a fraction of a number, divide by the denominator and multiply by the numerator.",
+      "checks": [
+        { "id": "frac-t4c1", "q": "What is 1/3 of 12?", "options": ["3", "4", "36"], "answer": 1 },
+        { "id": "frac-t4c2", "q": "What is 3/4 of 20 kg?", "options": ["15 kg", "5 kg", "12 kg"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "frac-t4p1", "q": "To find 2/3 of 12, first find…", "options": ["2 × 12", "1/3 of 12", "12 + 3"], "answer": 1 },
+        { "id": "frac-t4p2", "q": "What is 1/2 of 18?", "options": ["9", "36", "6"], "answer": 0 },
+        { "id": "frac-t4p3", "q": "What is 2/5 of 10?", "options": ["2", "5", "4"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "To find a fraction of a number, divide by the bottom number and multiply by the top number. For 2/3 of 12: 12 ÷ 3 = 4, then 2 × 4 = 8.",
+        "analogy": "Share 12 mangoes equally among 3 friends: each gets 4. That is 1/3. If you take the shares of 2 friends, you get 8 mangoes. That is 2/3.",
+        "remember": "Divide by the bottom, multiply by the top."
+      }
+    }
+  ]
+}

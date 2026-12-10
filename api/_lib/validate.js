@@ -19,7 +19,10 @@ export function normalize(s) {
 }
 
 function pageTexts(content) {
-  return content.chapter.pages.map((p) => normalize(p.paragraphs.join(' ')));
+  return content.chapter.pages.map((p) => {
+    const ex = p.example ? [p.example.problem, ...p.example.steps, p.example.answer] : [];
+    return normalize([...p.paragraphs, ...ex].join(' '));
+  });
 }
 
 export function quoteInChapter(quote, content) {

@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import { route, requireRole, fail, HttpError } from './_lib/http.js';
 import { db } from './_lib/db.js';
-import { content, topicById, pageText } from './_lib/content.js';
+import { catalog, topicById, pageText } from './_lib/content.js';
 import { explainPrompt } from './_lib/prompts.js';
 import { askJson, model } from './_lib/groq.js';
 import { validateExplain, fixQuote } from './_lib/validate.js';
 import { checkRate } from './_lib/ratelimit.js';
 
 function fallback(topic, reason) {
-  const page = content.chapter.pages.findIndex((p) => p.id === topic.pageId) + 1;
+  const page = catalog.findPage(topic.pageId).index + 1;
   return { ...topic.fallback, quote: topic.keySentence, page, source: 'fallback', reason };
 }
 
@@ -16,6 +16,7 @@ export default route(['POST'], async ({ req, body }) => {
   const t = requireRole(req, 'student');
   const topic = topicById(body.topicId);
   if (!topic) fail(400, 'bad_topic', 'Unknown topic.');
+  const content = catalog.findTopic(topic.id).chapter;
   const q = [...topic.checks, ...topic.practice].find((x) => x.id === body.questionId);
   const choice = Number(body.choice);
   if (!q || !Number.isInteger(choice) || !q.options[choice]) return fallback(topic, 'no_question');

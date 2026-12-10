@@ -41,9 +41,14 @@ export function removeProfile(studentId) {
   write('sach.profiles', getProfiles().filter((x) => x.studentId !== studentId));
 }
 
-/* Progress per reader */
-const emptyProgress = () => ({ lastPage: 0, pagesRead: {}, topics: {}, doubts: 0 });
+/* Progress per reader. Page and topic ids are unique across chapters, so
+   pagesRead and topics hold every chapter; lastPageBy is per chapter.
+   (lastPage is from the one-chapter version: it belongs to the first chapter.) */
+const FIRST_CHAPTER = 'g7-sci-plants-food';
+const emptyProgress = () => ({ lastPage: 0, lastChapter: null, lastPageBy: {}, pagesRead: {}, topics: {}, finished: {}, reviews: {}, doubts: 0 });
 export const getProgress = (sid) => ({ ...emptyProgress(), ...read(`sach.progress.${sid}`, {}) });
+export const lastPageIn = (p, chapterId) => p.lastPageBy?.[chapterId] ?? (chapterId === FIRST_CHAPTER ? p.lastPage || 0 : 0);
+export const lastChapterOf = (p) => p.lastChapter || (Object.keys(p.pagesRead || {}).length ? FIRST_CHAPTER : null);
 export function updateProgress(sid, fn) {
   const next = fn(getProgress(sid));
   write(`sach.progress.${sid}`, next);

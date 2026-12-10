@@ -1,0 +1,150 @@
+{
+  "version": "g7math-equations-v1",
+  "grade": 7,
+  "subject": "Maths",
+  "suggestions": ["What is a variable?", "How do I solve x + 2 = 7?", "How do I turn a story into an equation?"],
+  "chapter": {
+    "id": "g7-math-equations",
+    "title": "Simple equations",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "eqn-p1",
+        "topicId": "eqn-t1",
+        "title": "A balance and a mystery number",
+        "paragraphs": [
+          "A shopkeeper's taraazu is level when both pans weigh the same. An equation is like a level balance: both sides are equal.",
+          "Suppose a bag of unknown weight and a 2 kg weight together balance 7 kg. We can write this as x + 2 = 7. The letter x stands for the number we do not know.",
+          "A letter that stands for an unknown number is called a variable."
+        ]
+      },
+      {
+        "id": "eqn-p2",
+        "topicId": "eqn-t2",
+        "title": "Keep the balance level",
+        "paragraphs": [
+          "If we take the same weight off both pans, the balance stays level. In the same way, we can do the same thing to both sides of an equation.",
+          "For x + 2 = 7, take away 2 from both sides. Then x = 7 – 2, so x = 5.",
+          "Always check your answer: 5 + 2 = 7. It works!"
+        ],
+        "example": {
+          "problem": "Solve x – 4 = 9.",
+          "steps": ["To get x alone, add 4 to both sides.", "x – 4 + 4 = 9 + 4", "So x = 13. Check: 13 – 4 = 9."],
+          "answer": "x = 13"
+        }
+      },
+      {
+        "id": "eqn-p3",
+        "topicId": "eqn-t3",
+        "title": "Multiplying and dividing both sides",
+        "paragraphs": [
+          "3x means 3 times x. If 3x = 21, then 3 lots of x make 21.",
+          "Divide both sides by 3. Then x = 21 ÷ 3, so x = 7.",
+          "If x ÷ 2 = 6, multiply both sides by 2. Then x = 12."
+        ],
+        "example": {
+          "problem": "Solve 2x + 3 = 11.",
+          "steps": ["Take away 3 from both sides: 2x = 8.", "Divide both sides by 2: x = 4.", "Check: 2 × 4 + 3 = 11."],
+          "answer": "x = 4"
+        }
+      },
+      {
+        "id": "eqn-p4",
+        "topicId": "eqn-t4",
+        "title": "Turning stories into equations",
+        "paragraphs": [
+          "Many word problems can be written as equations.",
+          "Meena's age is 4 times her brother's age. Meena is 12. If her brother's age is x, then 4x = 12, so x = 3. Her brother is 3 years old.",
+          "First choose a letter for the unknown. Then write what the story says. Then solve and check."
+        ],
+        "example": {
+          "problem": "Ravi had some mangoes. He gave away 5 and has 8 left. How many did he have?",
+          "steps": ["Let the number of mangoes be x.", "The story says x – 5 = 8.", "Add 5 to both sides: x = 13."],
+          "answer": "Ravi had 13 mangoes."
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "eqn-t1",
+      "pageId": "eqn-p1",
+      "title": "Equations and variables",
+      "keySentence": "A letter that stands for an unknown number is called a variable.",
+      "checks": [
+        { "id": "eqn-t1c1", "q": "An equation is like…", "options": ["a level balance", "a broken pot", "a long road"], "answer": 0 },
+        { "id": "eqn-t1c2", "q": "In x + 2 = 7, what does x stand for?", "options": ["Always the number 2", "The number we do not know", "Always 10"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "eqn-t1p1", "q": "A letter that stands for an unknown number is called a…", "options": ["fraction", "variable", "denominator"], "answer": 1 },
+        { "id": "eqn-t1p2", "q": "In an equation, the two sides are…", "options": ["different", "equal", "always zero"], "answer": 1 },
+        { "id": "eqn-t1p3", "q": "A bag plus 3 kg balances 10 kg. Which equation shows this?", "options": ["x + 3 = 10", "x – 3 = 10", "3x = 10"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "An equation says two sides are equal, like a level balance. A letter like x stands for a number we do not know yet. This letter is called a variable.",
+        "analogy": "At the haat, the seller puts a bag of onions on one pan and weights on the other. When the taraazu is level, both sides weigh the same. That is an equation.",
+        "remember": "Equation: both sides equal. Variable: a letter for the unknown."
+      }
+    },
+    {
+      "id": "eqn-t2",
+      "pageId": "eqn-p2",
+      "title": "Adding and subtracting on both sides",
+      "keySentence": "In the same way, we can do the same thing to both sides of an equation.",
+      "checks": [
+        { "id": "eqn-t2c1", "q": "Solve x + 2 = 7.", "options": ["x = 9", "x = 5", "x = 14"], "answer": 1 },
+        { "id": "eqn-t2c2", "q": "Solve x – 4 = 9.", "options": ["x = 13", "x = 5", "x = 36"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eqn-t2p1", "q": "To solve x + 6 = 10, we should…", "options": ["add 6 to both sides", "take away 6 from both sides", "take away 6 from one side only"], "answer": 1 },
+        { "id": "eqn-t2p2", "q": "Solve x + 3 = 8.", "options": ["x = 11", "x = 24", "x = 5"], "answer": 2 },
+        { "id": "eqn-t2p3", "q": "Solve x – 2 = 6.", "options": ["x = 8", "x = 4", "x = 3"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Whatever you do to one side, do the same to the other side. For x + 2 = 7, take 2 away from both sides. Then x = 5. Check: 5 + 2 = 7.",
+        "analogy": "If you take a 2 kg weight off one pan of the taraazu, you must take 2 kg off the other pan too. Then the balance stays level.",
+        "remember": "Do the same thing to both sides. Then check."
+      }
+    },
+    {
+      "id": "eqn-t3",
+      "pageId": "eqn-p3",
+      "title": "Multiplying and dividing both sides",
+      "keySentence": "3x means 3 times x.",
+      "checks": [
+        { "id": "eqn-t3c1", "q": "Solve 3x = 21.", "options": ["x = 18", "x = 63", "x = 7"], "answer": 2 },
+        { "id": "eqn-t3c2", "q": "Solve 2x + 3 = 11.", "options": ["x = 4", "x = 7", "x = 8"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eqn-t3p1", "q": "What does 5x mean?", "options": ["5 plus x", "5 times x", "x minus 5"], "answer": 1 },
+        { "id": "eqn-t3p2", "q": "Solve x ÷ 2 = 6.", "options": ["x = 3", "x = 12", "x = 8"], "answer": 1 },
+        { "id": "eqn-t3p3", "q": "Solve 4x = 20.", "options": ["x = 5", "x = 16", "x = 80"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "3x means 3 times x. If 3x = 21, divide both sides by 3 to get x = 7. If x ÷ 2 = 6, multiply both sides by 2 to get x = 12.",
+        "analogy": "If 3 equal bags of rice weigh 21 kg, one bag weighs 21 ÷ 3 = 7 kg. Sharing the total equally finds one bag.",
+        "remember": "Times on one side? Divide both sides."
+      }
+    },
+    {
+      "id": "eqn-t4",
+      "pageId": "eqn-p4",
+      "title": "Word problems",
+      "keySentence": "First choose a letter for the unknown.",
+      "checks": [
+        { "id": "eqn-t4c1", "q": "Meena is 12 and is 4 times her brother's age. How old is her brother?", "options": ["16", "8", "3"], "answer": 2 },
+        { "id": "eqn-t4c2", "q": "What is the first step in a word problem?", "options": ["Choose a letter for the unknown", "Guess the answer", "Skip the story"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eqn-t4p1", "q": "Ravi gave away 5 mangoes and has 8 left. Which equation fits?", "options": ["x + 5 = 8", "x – 5 = 8", "5x = 8"], "answer": 1 },
+        { "id": "eqn-t4p2", "q": "A number plus 7 is 15. What is the number?", "options": ["22", "8", "105"], "answer": 1 },
+        { "id": "eqn-t4p3", "q": "3 pens cost ₹30. What does 1 pen cost?", "options": ["₹10", "₹27", "₹90"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "To turn a story into an equation, first choose a letter for the unknown. Then write what the story says using that letter. Solve it, then check the answer in the story.",
+        "analogy": "It is like a riddle at the chaupal: I had some mangoes, gave 5 away and have 8 left. Call the unknown x, write x – 5 = 8, and the riddle is solved.",
+        "remember": "Letter for the unknown, write the story, solve, check."
+      }
+    }
+  ]
+}

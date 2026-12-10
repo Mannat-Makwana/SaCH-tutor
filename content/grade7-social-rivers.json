@@ -1,0 +1,135 @@
+{
+  "version": "g7ss-rivers-v1",
+  "grade": 7,
+  "subject": "Social Science",
+  "suggestions": ["What is a tributary?", "Why is land near rivers fertile?", "What is a dam for?"],
+  "chapter": {
+    "id": "g7-ss-rivers",
+    "title": "Living with rivers",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "riv-p1",
+        "topicId": "riv-t1",
+        "title": "A river's journey",
+        "paragraphs": [
+          "A river begins at its source, often high in the mountains, where ice melts or rain collects. It flows downhill towards the sea. The place where it meets the sea is called its mouth.",
+          "Smaller rivers that join a big river are called tributaries. The Yamuna is a tributary of the Ganga.",
+          "Near the sea, some rivers split into many channels and form a delta. The Ganga and the Brahmaputra form a huge delta in the Sundarbans."
+        ]
+      },
+      {
+        "id": "riv-p2",
+        "topicId": "riv-t2",
+        "title": "Gifts of the river",
+        "paragraphs": [
+          "When a river floods, it spreads fine soil called silt over its banks. Silt makes the land very fertile.",
+          "The flat land along a river, built up by silt, is called a flood plain. Many crops grow well here.",
+          "That is why many villages and cities grew up on river banks. Rivers also give us water for drinking and farming, fish to eat, and a way to travel by boat."
+        ]
+      },
+      {
+        "id": "riv-p3",
+        "topicId": "riv-t3",
+        "title": "Floods and dams",
+        "paragraphs": [
+          "In a heavy monsoon, a river can overflow its banks and flood fields and homes.",
+          "A dam is a wall built across a river to store water in a lake called a reservoir. Dams store water for farms and cities, and some dams make electricity.",
+          "But the water behind a dam can also cover forests and villages. People living there may have to move away."
+        ]
+      },
+      {
+        "id": "riv-p4",
+        "topicId": "riv-t4",
+        "title": "Keeping rivers clean",
+        "paragraphs": [
+          "Many rivers are getting dirty. Waste from factories, dirty water from towns and plastic thrown into the water all pollute them.",
+          "Polluted water makes people and animals ill and kills fish.",
+          "We can help by not throwing waste into rivers, using less plastic, and asking the panchayat to clean drain water before it reaches the river."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "riv-t1",
+      "pageId": "riv-p1",
+      "title": "Source, tributaries and delta",
+      "keySentence": "Smaller rivers that join a big river are called tributaries.",
+      "checks": [
+        { "id": "riv-t1c1", "q": "Where a river begins is called its…", "options": ["mouth", "source", "delta"], "answer": 1 },
+        { "id": "riv-t1c2", "q": "The Yamuna joins the Ganga. The Yamuna is a…", "options": ["tributary", "delta", "dam"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "riv-t1p1", "q": "The place where a river meets the sea is its…", "options": ["source", "tributary", "mouth"], "answer": 2 },
+        { "id": "riv-t1p2", "q": "Many channels of a river near the sea form a…", "options": ["delta", "mountain", "desert"], "answer": 0 },
+        { "id": "riv-t1p3", "q": "Which two rivers form the delta in the Sundarbans?", "options": ["Narmada and Tapi", "Ganga and Brahmaputra", "Krishna and Kaveri"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "A river starts at its source, often in the mountains, and ends at its mouth by the sea. Smaller rivers that join it are tributaries. Near the sea, it may split into many channels called a delta.",
+        "analogy": "Think of many small lanes joining the main village road. The small lanes are like tributaries, and the main road is like the big river going all the way to the town.",
+        "remember": "Source to mouth. Tributaries join. Delta near the sea."
+      }
+    },
+    {
+      "id": "riv-t2",
+      "pageId": "riv-p2",
+      "title": "Silt and flood plains",
+      "keySentence": "Silt makes the land very fertile.",
+      "checks": [
+        { "id": "riv-t2c1", "q": "What does a flooding river spread over its banks?", "options": ["Sand from the desert", "Fine soil called silt", "Salt"], "answer": 1 },
+        { "id": "riv-t2c2", "q": "Why did many villages grow up on river banks?", "options": ["The land is fertile and there is water", "Rivers are noisy", "There are no fish"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "riv-t2p1", "q": "Flat land along a river, built by silt, is a…", "options": ["delta", "flood plain", "hill"], "answer": 1 },
+        { "id": "riv-t2p2", "q": "Silt makes the land…", "options": ["very fertile", "dry and hard", "salty"], "answer": 0 },
+        { "id": "riv-t2p3", "q": "Which is a gift of rivers?", "options": ["Fish to eat", "Dust storms", "Snow in summer"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "When a river floods, it leaves fine soil called silt on its banks. Silt is very fertile. The flat land built by silt is a flood plain, where crops grow well. So people settled near rivers.",
+        "analogy": "Silt is like the river putting fresh manure on the fields for free every year. That is why farmers on a flood plain get rich harvests.",
+        "remember": "Silt makes flood plains fertile."
+      }
+    },
+    {
+      "id": "riv-t3",
+      "pageId": "riv-p3",
+      "title": "Dams and reservoirs",
+      "keySentence": "A dam is a wall built across a river to store water in a lake called a reservoir.",
+      "checks": [
+        { "id": "riv-t3c1", "q": "What is a dam?", "options": ["A boat", "A wall across a river to store water", "A kind of fish"], "answer": 1 },
+        { "id": "riv-t3c2", "q": "The lake behind a dam is called a…", "options": ["reservoir", "delta", "tributary"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "riv-t3p1", "q": "Which is a use of dams?", "options": ["Making electricity", "Making rivers salty", "Stopping all rain"], "answer": 0 },
+        { "id": "riv-t3p2", "q": "What can be a problem with dams?", "options": ["They make the sea dry", "Water behind them can cover villages and forests", "They make no water"], "answer": 1 },
+        { "id": "riv-t3p3", "q": "When does a river usually flood?", "options": ["In a heavy monsoon", "In a dry winter", "Never"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "A dam is a wall across a river. It stores water in a lake called a reservoir. The water is used for farms and cities, and some dams make electricity. But reservoirs can cover forests and villages.",
+        "analogy": "A dam is like a big matka for a whole region. It holds water from the monsoon so it can be used through the dry months.",
+        "remember": "Dam: wall across a river. Reservoir: the lake behind it."
+      }
+    },
+    {
+      "id": "riv-t4",
+      "pageId": "riv-p4",
+      "title": "River pollution",
+      "keySentence": "Polluted water makes people and animals ill and kills fish.",
+      "checks": [
+        { "id": "riv-t4c1", "q": "Which of these pollutes rivers?", "options": ["Plastic thrown into the water", "Rain from clouds", "Fish swimming"], "answer": 0 },
+        { "id": "riv-t4c2", "q": "What does polluted water do?", "options": ["Makes people and animals ill", "Makes fish grow bigger", "Cleans the land"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "riv-t4p1", "q": "How can we help keep rivers clean?", "options": ["Throw waste into the river", "Use less plastic", "Wash factory waste into it"], "answer": 1 },
+        { "id": "riv-t4p2", "q": "Who can we ask to clean drain water before it reaches the river?", "options": ["The panchayat", "The fish", "Nobody"], "answer": 0 },
+        { "id": "riv-t4p3", "q": "Waste from which places pollutes rivers?", "options": ["Only forests", "Factories and towns", "Clouds"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Rivers get dirty from factory waste, dirty water from towns and plastic. Polluted water makes people and animals ill and kills fish. We can help by not throwing waste and using less plastic.",
+        "analogy": "If everyone throws rubbish into the village pond, soon no one can bathe, wash or water cattle there. A river is the same pond for many villages along its way.",
+        "remember": "Keep waste and plastic out of rivers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "version": "g7sci-heat-v1",
+  "grade": 7,
+  "subject": "Science",
+  "suggestions": ["What is a normal body temperature?", "Why do pans have wooden handles?", "Why do we wear white clothes in summer?"],
+  "chapter": {
+    "id": "g7-sci-heat",
+    "title": "Heat and temperature",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "heat-p1",
+        "topicId": "heat-t1",
+        "title": "Hot, cold and temperature",
+        "paragraphs": [
+          "We touch a cup of tea and say it is hot. We touch water from the matka and say it is cold. But touch can fool us.",
+          "Put one hand in warm water and the other in cold water. Then put both hands in the same normal water. One hand feels cold and the other feels warm!",
+          "So we use a thermometer to measure how hot or cold something is. This is called its temperature. Temperature is measured in degrees Celsius, written °C.",
+          "Water freezes into ice at 0 °C and boils at 100 °C."
+        ]
+      },
+      {
+        "id": "heat-p2",
+        "topicId": "heat-t2",
+        "title": "Two kinds of thermometer",
+        "paragraphs": [
+          "A clinical thermometer measures the temperature of our body. It shows temperatures from 35 °C to 42 °C.",
+          "The normal temperature of a healthy person is about 37 °C. When we have a fever, our temperature goes above this.",
+          "A laboratory thermometer measures other things, like hot water. It usually shows temperatures from –10 °C to 110 °C.",
+          "Many thermometers today are digital. They are safer than old glass thermometers filled with mercury, because mercury is poisonous."
+        ]
+      },
+      {
+        "id": "heat-p3",
+        "topicId": "heat-t3",
+        "title": "How heat travels",
+        "paragraphs": [
+          "Heat always moves from a hotter thing to a colder thing.",
+          "Put a steel spoon in hot dal. Soon the handle gets hot too. The heat moved along the spoon. This is called conduction.",
+          "When water is heated in a pot, the hot water at the bottom rises and cooler water comes down to take its place. This is called convection. Air moves in the same way.",
+          "The sun's heat reaches us without touching anything on the way. This is called radiation. We also feel radiation when we sit near a fire."
+        ]
+      },
+      {
+        "id": "heat-p4",
+        "topicId": "heat-t4",
+        "title": "Conductors, insulators and clothes",
+        "paragraphs": [
+          "Things that let heat pass easily, like iron, steel and copper, are called conductors.",
+          "Things that do not let heat pass easily, like wood, plastic, cloth and air, are called insulators. That is why a cooking pan has a wooden or plastic handle.",
+          "Dark colours take in more of the sun's heat than light colours. So we feel cooler in white clothes in summer.",
+          "In winter, a woollen shawl keeps us warm because air is trapped between its threads, and air is an insulator."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "heat-t1",
+      "pageId": "heat-p1",
+      "title": "Measuring temperature",
+      "keySentence": "So we use a thermometer to measure how hot or cold something is.",
+      "checks": [
+        { "id": "heat-t1c1", "q": "Why do we use a thermometer instead of touch?", "options": ["Touch can fool us", "Touch is not allowed", "A thermometer makes things hot"], "answer": 0 },
+        { "id": "heat-t1c2", "q": "At what temperature does water boil?", "options": ["0 °C", "37 °C", "100 °C"], "answer": 2 }
+      ],
+      "practice": [
+        { "id": "heat-t1p1", "q": "How hot or cold something is, is called its…", "options": ["weight", "temperature", "colour"], "answer": 1 },
+        { "id": "heat-t1p2", "q": "Water freezes into ice at…", "options": ["0 °C", "50 °C", "100 °C"], "answer": 0 },
+        { "id": "heat-t1p3", "q": "Temperature is measured in…", "options": ["kilograms", "litres", "degrees Celsius"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Our hands cannot tell exactly how hot something is. A hand that was in cold water feels normal water as warm. So we use a thermometer. It measures temperature in degrees Celsius.",
+        "analogy": "Guessing the weight of a sack by lifting it is not exact. At the haat, the seller uses a weighing scale. A thermometer is the weighing scale for hot and cold.",
+        "remember": "A thermometer measures temperature in °C. Water boils at 100 °C."
+      }
+    },
+    {
+      "id": "heat-t2",
+      "pageId": "heat-p2",
+      "title": "Thermometers and body temperature",
+      "keySentence": "The normal temperature of a healthy person is about 37 °C.",
+      "checks": [
+        { "id": "heat-t2c1", "q": "What is the normal temperature of a healthy person?", "options": ["About 100 °C", "About 37 °C", "About 10 °C"], "answer": 1 },
+        { "id": "heat-t2c2", "q": "Which thermometer measures body temperature?", "options": ["A clinical thermometer", "A laboratory thermometer", "A rain gauge"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "heat-t2p1", "q": "A child's temperature is 39 °C. The child probably has…", "options": ["a normal temperature", "a fever", "frozen hands"], "answer": 1 },
+        { "id": "heat-t2p2", "q": "Why are digital thermometers safer than old glass ones?", "options": ["Old ones contain poisonous mercury", "Digital ones are heavier", "Old ones are too cold"], "answer": 0 },
+        { "id": "heat-t2p3", "q": "Which thermometer would you use for boiling water?", "options": ["A clinical thermometer", "Your hand", "A laboratory thermometer"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "A clinical thermometer is for the body. It shows 35 °C to 42 °C. A healthy person is about 37 °C. Above that means fever. A laboratory thermometer is for other things, like hot water.",
+        "analogy": "A small cup is right for measuring milk for tea, and a big bucket is right for water from the well. Each thermometer is made for its own job.",
+        "remember": "Healthy body: about 37 °C. Higher means fever."
+      }
+    },
+    {
+      "id": "heat-t3",
+      "pageId": "heat-p3",
+      "title": "Conduction, convection and radiation",
+      "keySentence": "Heat always moves from a hotter thing to a colder thing.",
+      "checks": [
+        { "id": "heat-t3c1", "q": "Which way does heat move?", "options": ["From a colder thing to a hotter thing", "From a hotter thing to a colder thing", "It does not move"], "answer": 1 },
+        { "id": "heat-t3c2", "q": "A spoon in hot dal gets hot at the handle. This is…", "options": ["conduction", "radiation", "evaporation"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "heat-t3p1", "q": "Hot water rising in a pot and cool water coming down is…", "options": ["conduction", "convection", "freezing"], "answer": 1 },
+        { "id": "heat-t3p2", "q": "How does the sun's heat reach us?", "options": ["By radiation", "Through a spoon", "Through water pipes"], "answer": 0 },
+        { "id": "heat-t3p3", "q": "Sitting near a fire, we feel heat by…", "options": ["conduction", "digestion", "radiation"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Heat moves from hot to cold. In conduction, heat moves through a solid, like a spoon. In convection, hot water or air rises and cool comes down. In radiation, heat travels without touching, like sunlight.",
+        "analogy": "Think of passing a brick hand to hand along a line of workers. That is like conduction. Air rising from a chulha is like convection. Feeling the sun's warmth on your face is radiation.",
+        "remember": "Conduction: through solids. Convection: water and air move. Radiation: no touching."
+      }
+    },
+    {
+      "id": "heat-t4",
+      "pageId": "heat-p4",
+      "title": "Conductors and insulators",
+      "keySentence": "Things that let heat pass easily, like iron, steel and copper, are called conductors.",
+      "checks": [
+        { "id": "heat-t4c1", "q": "Which of these is a good conductor of heat?", "options": ["Wood", "Steel", "Cloth"], "answer": 1 },
+        { "id": "heat-t4c2", "q": "Why does a pan have a wooden or plastic handle?", "options": ["Wood and plastic are insulators", "They look nice", "They are conductors"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "heat-t4p1", "q": "Which clothes keep us cooler in summer?", "options": ["Black clothes", "White clothes", "Woollen clothes"], "answer": 1 },
+        { "id": "heat-t4p2", "q": "Why does a woollen shawl keep us warm?", "options": ["Air trapped in it is an insulator", "Wool makes its own heat", "Wool is a conductor"], "answer": 0 },
+        { "id": "heat-t4p3", "q": "Which of these is an insulator?", "options": ["Copper", "Iron", "Plastic"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Conductors, like iron and steel, let heat pass easily. Insulators, like wood, plastic, cloth and air, do not. So pan handles are wooden or plastic. Air trapped in wool keeps us warm.",
+        "analogy": "When we lift a hot pot off the chulha, we hold it with a folded cloth. The cloth is an insulator, so the heat does not reach our hands. A steel tong would get hot.",
+        "remember": "Metals conduct heat. Wood, plastic, cloth and air are insulators."
+      }
+    }
+  ]
+}

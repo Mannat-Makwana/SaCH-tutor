@@ -15,7 +15,17 @@ const ICONS = {
   chart: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   refresh: <path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" />,
   wifi: <path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01" />,
-  plus: <path d="M12 5v14M5 12h14" />
+  plus: <path d="M12 5v14M5 12h14" />,
+  next: <path d="M9 6l6 6-6 6" />,
+  leaf: <path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7" />,
+  abacus: <path d="M4 4v16M20 4v16M4 8h16M4 16h16M8 6v4M12 6v4M15 14v4M10 14v4" />,
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+    </>
+  ),
+  check: <path d="M5 12l5 5 9-10" />
 };
 
 export function Icon({ name, size = 22 }) {
@@ -72,13 +82,13 @@ export function Avatar({ id = 'leaf', size = 56 }) {
 }
 
 // The running-stitch page path: done pages solid, current page in haldi, the rest dashed.
-export function StitchPath({ total, current, done = {} }) {
+export function StitchPath({ total, current, done = {}, label }) {
   const W = 320;
   const pad = 10;
   const step = (W - pad * 2) / Math.max(1, total - 1);
   const xs = Array.from({ length: total }, (_, i) => pad + i * step);
   return (
-    <svg className="stitch" viewBox={`0 0 ${W} 20`} preserveAspectRatio="none" role="img" aria-label={`Page ${current + 1} of ${total}`}>
+    <svg className="stitch" viewBox={`0 0 ${W} 20`} preserveAspectRatio="none" role="img" aria-label={label || (current >= 0 ? `Page ${current + 1} of ${total}` : `${Object.values(done).filter(Boolean).length} of ${total} pages read`)}>
       {xs.slice(0, -1).map((x, i) => (
         <path key={i} d={`M${x} 10H${xs[i + 1]}`} stroke={i < current ? '#27358C' : '#9AA3CC'} strokeWidth="3" strokeLinecap="round" strokeDasharray={i < current ? '' : '8 7'} />
       ))}

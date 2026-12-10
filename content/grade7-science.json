@@ -2,6 +2,7 @@
   "version": "g7sci-plants-v1",
   "grade": 7,
   "subject": "Science",
+  "suggestions": ["Why are leaves green?", "What are stomata for?", "Can plants make food at night?"],
   "chapter": {
     "id": "g7-sci-plants-food",
     "title": "How plants make their food",

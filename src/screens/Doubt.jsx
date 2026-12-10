@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, TopBar } from '../components/ui.jsx';
-import { pages } from '../lib/content.js';
+import { chapterOr } from '../lib/content.js';
 import { api } from '../lib/api.js';
 import { queueFor, updateProgress } from '../lib/store.js';
 
@@ -9,7 +9,10 @@ export default function Doubt({ profile, params, go, back }) {
   const [items, setItems] = useState([]); // {question, answer|null, error|null, reported}
   const [busy, setBusy] = useState(false);
   const endRef = useRef(null);
+  const chapter = chapterOr(params.chapter);
+  const pages = chapter.chapter.pages;
   const page = Number.isInteger(params.page) ? pages[params.page] : null;
+  const suggestions = chapter.suggestions || chapter.topics.slice(0, 3).map((t) => `Tell me about ${t.title.toLowerCase()}`);
 
   useEffect(() => {
     if (!profile) go('readers', {}, { replace: true });
@@ -27,10 +30,11 @@ export default function Doubt({ profile, params, go, back }) {
     const idx = items.length;
     setItems((xs) => [...xs, { question: qText, answer: null, error: null, reported: false }]);
     try {
-      const a = await api('doubt', { method: 'POST', token: profile.token, timeoutMs: 12000, body: { question: qText } });
+      const a = await api('doubt', { method: 'POST', token: profile.token, timeoutMs: 12000, body: { question: qText, chapterId: chapter.id } });
       setItems((xs) => xs.map((x, i) => (i === idx ? { ...x, answer: a } : x)));
       queueFor(profile).enqueue({
         type: 'doubt_asked',
+        chapter_id: chapter.id,
         page_id: a.page ? pages[a.page - 1]?.id : page?.id,
         payload: { doubt_id: a.doubtId, question: a.question, answer_summary: a.answer || a.steps[a.steps.length - 1], in_chapter: a.inChapter, source: a.source }
       });
@@ -44,7 +48,7 @@ export default function Doubt({ profile, params, go, back }) {
   };
   const report = (idx) => {
     const a = items[idx].answer;
-    queueFor(profile).enqueue({ type: 'doubt_reported', payload: { doubt_id: a.doubtId } });
+    queueFor(profile).enqueue({ type: 'doubt_reported', chapter_id: chapter.id, payload: { doubt_id: a.doubtId } });
     setItems((xs) => xs.map((x, i) => (i === idx ? { ...x, reported: true } : x)));
   };
 
@@ -55,9 +59,9 @@ export default function Doubt({ profile, params, go, back }) {
         {items.length === 0 && (
           <section className="panel">
             <h2 style={{ fontSize: 19 }}>Stuck on something?</h2>
-            <p style={{ fontSize: 15 }}>Ask Chottu anything about "{page ? page.title : 'How plants make their food'}". Answers come only from your chapter.</p>
+            <p style={{ fontSize: 15 }}>Ask Chottu anything about "{page ? page.title : chapter.chapter.title}". Answers come only from your chapter.</p>
             <div className="chips" style={{ marginTop: 4 }}>
-              {['Why are leaves green?', 'What are stomata for?', 'Can plants make food at night?'].map((s) => (
+              {suggestions.map((s) => (
                 <button key={s} type="button" className="btn pill" onClick={() => ask(s)}>{s}</button>
               ))}
             </div>

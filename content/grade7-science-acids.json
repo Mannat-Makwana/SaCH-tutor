@@ -1,0 +1,138 @@
+{
+  "version": "g7sci-acids-v1",
+  "grade": 7,
+  "subject": "Science",
+  "suggestions": ["Why is lemon sour?", "How does haldi show a base?", "What helps an ant bite?"],
+  "chapter": {
+    "id": "g7-sci-acids",
+    "title": "Sour, bitter and neutral things",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "acid-p1",
+        "topicId": "acid-t1",
+        "title": "Acids taste sour",
+        "paragraphs": [
+          "Lemon, raw mango, tamarind, curd and vinegar all taste sour. They are sour because they contain acids.",
+          "The acid in lemon is called citric acid. Curd has lactic acid, and vinegar has acetic acid.",
+          "Some acids, like those in food, are safe to eat. But some acids are so strong that they can burn the skin.",
+          "So never taste or touch an unknown liquid to find out if it is an acid."
+        ]
+      },
+      {
+        "id": "acid-p2",
+        "topicId": "acid-t2",
+        "title": "Bases feel soapy",
+        "paragraphs": [
+          "Soap, baking soda and lime water taste bitter and feel soapy when rubbed between the fingers. Things that feel soapy and taste bitter are called bases.",
+          "Lime water is made by mixing chuna in water. Chuna is the lime used with paan and for whitewashing walls.",
+          "Some things are neither acids nor bases. Pure water and salt mixed in water are like this. They are called neutral."
+        ]
+      },
+      {
+        "id": "acid-p3",
+        "topicId": "acid-t3",
+        "title": "Indicators: haldi changes colour",
+        "paragraphs": [
+          "We can test for acids and bases with indicators. An indicator changes colour in an acid or a base.",
+          "Haldi, or turmeric, is a natural indicator. A yellow haldi stain on a cloth turns red when soap touches it, because soap is a base. In an acid, haldi stays yellow.",
+          "Litmus is another indicator. It is made from lichens. Blue litmus turns red in an acid. Red litmus turns blue in a base.",
+          "Juice of the red hibiscus flower is also an indicator. It turns dark pink in an acid and green in a base."
+        ]
+      },
+      {
+        "id": "acid-p4",
+        "topicId": "acid-t4",
+        "title": "Neutralisation in daily life",
+        "paragraphs": [
+          "When an acid and a base are mixed in the right amounts, they cancel each other. This is called neutralisation.",
+          "An ant bite puts an acid into the skin. Rubbing a paste of baking soda, which is a base, on the bite gives relief.",
+          "Too much acid in the stomach causes indigestion. Medicines called antacids are bases. They neutralise the extra acid.",
+          "When soil is too acidic, farmers add lime to it. When soil is too basic, they add compost."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "acid-t1",
+      "pageId": "acid-p1",
+      "title": "Acids",
+      "keySentence": "They are sour because they contain acids.",
+      "checks": [
+        { "id": "acid-t1c1", "q": "Why do lemon and tamarind taste sour?", "options": ["They contain acids", "They contain sugar", "They contain salt"], "answer": 0 },
+        { "id": "acid-t1c2", "q": "Which acid is found in curd?", "options": ["Citric acid", "Lactic acid", "Acetic acid"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "acid-t1p1", "q": "Which of these tastes sour?", "options": ["Raw mango", "Soap", "Sugar"], "answer": 0 },
+        { "id": "acid-t1p2", "q": "The acid in lemon is…", "options": ["lactic acid", "acetic acid", "citric acid"], "answer": 2 },
+        { "id": "acid-t1p3", "q": "How should you NOT test an unknown liquid?", "options": ["By asking a teacher", "By tasting it", "By using an indicator"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Foods like lemon, tamarind, raw mango and curd taste sour. This is because they contain acids. Food acids are safe, but strong acids can burn. Never taste an unknown liquid.",
+        "analogy": "When Amma makes imli chutney, the sour taste comes from the acid in tamarind. The same sourness is in lemon pickle and curd. Sour taste is the sign of an acid in our food.",
+        "remember": "Sour taste means an acid. Never taste unknown liquids."
+      }
+    },
+    {
+      "id": "acid-t2",
+      "pageId": "acid-p2",
+      "title": "Bases and neutral things",
+      "keySentence": "Things that feel soapy and taste bitter are called bases.",
+      "checks": [
+        { "id": "acid-t2c1", "q": "How do bases feel when rubbed between the fingers?", "options": ["Sandy", "Soapy", "Sticky like honey"], "answer": 1 },
+        { "id": "acid-t2c2", "q": "Pure water is…", "options": ["an acid", "a base", "neutral"], "answer": 2 }
+      ],
+      "practice": [
+        { "id": "acid-t2p1", "q": "Which of these is a base?", "options": ["Baking soda", "Lemon juice", "Vinegar"], "answer": 0 },
+        { "id": "acid-t2p2", "q": "Lime water is made by mixing which thing in water?", "options": ["Sugar", "Chuna", "Haldi"], "answer": 1 },
+        { "id": "acid-t2p3", "q": "Salt mixed in water is…", "options": ["an acid", "neutral", "a base"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Bases taste bitter and feel soapy. Soap, baking soda and lime water are bases. Things that are neither acids nor bases, like pure water and salt water, are called neutral.",
+        "analogy": "When you wash your hands with soap, your fingers feel slippery. That slippery, soapy feeling is how a base feels. Lemon juice never feels like that.",
+        "remember": "Bases: bitter and soapy. Neutral: neither acid nor base."
+      }
+    },
+    {
+      "id": "acid-t3",
+      "pageId": "acid-p3",
+      "title": "Indicators",
+      "keySentence": "An indicator changes colour in an acid or a base.",
+      "checks": [
+        { "id": "acid-t3c1", "q": "What colour does a haldi stain turn when soap touches it?", "options": ["Red", "Blue", "It stays yellow"], "answer": 0 },
+        { "id": "acid-t3c2", "q": "Blue litmus turns red in…", "options": ["a base", "an acid", "pure water"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "acid-t3p1", "q": "What is an indicator?", "options": ["Something that changes colour in an acid or a base", "A kind of soap", "A kind of acid"], "answer": 0 },
+        { "id": "acid-t3p2", "q": "Red litmus turns blue in…", "options": ["an acid", "a base", "salt water"], "answer": 1 },
+        { "id": "acid-t3p3", "q": "Hibiscus juice turns green in…", "options": ["an acid", "pure water", "a base"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "An indicator changes colour to show an acid or a base. Haldi turns red with a base like soap. Blue litmus turns red in an acid. Red litmus turns blue in a base.",
+        "analogy": "If dal with haldi spills on your shirt and you wash it with soap, the yellow stain turns red. Soap is a base, and haldi is telling you so. Haldi is a little helper in the kitchen.",
+        "remember": "Haldi turns red with a base. Acid turns blue litmus red."
+      }
+    },
+    {
+      "id": "acid-t4",
+      "pageId": "acid-p4",
+      "title": "Neutralisation",
+      "keySentence": "When an acid and a base are mixed in the right amounts, they cancel each other.",
+      "checks": [
+        { "id": "acid-t4c1", "q": "What is neutralisation?", "options": ["An acid and a base cancelling each other", "Water turning into ice", "Food being digested"], "answer": 0 },
+        { "id": "acid-t4c2", "q": "What helps an ant bite?", "options": ["Lemon juice", "A paste of baking soda", "Vinegar"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "acid-t4p1", "q": "Antacid medicines are…", "options": ["acids", "neutral", "bases"], "answer": 2 },
+        { "id": "acid-t4p2", "q": "What do farmers add to soil that is too acidic?", "options": ["Lime", "Vinegar", "Lemon juice"], "answer": 0 },
+        { "id": "acid-t4p3", "q": "Indigestion is caused by…", "options": ["too much acid in the stomach", "too much water", "too much sleep"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "An acid and a base cancel each other when mixed in the right amounts. This is neutralisation. An ant bite has acid, so baking soda helps. Antacids are bases that fix extra stomach acid.",
+        "analogy": "If dal becomes too sour from too much tamarind, it does not taste right. Adding the right amount of something else balances it. A base balances an acid in the same way.",
+        "remember": "Acid plus base, in the right amounts, cancel each other."
+      }
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { TopBar } from '../components/ui.jsx';
-import { pages, topicFor } from '../lib/content.js';
+import { chapterOr, topicFor } from '../lib/content.js';
 import { queueFor, updateProgress } from '../lib/store.js';
 
 export default function Check({ profile, params, go }) {
-  const index = Number(params.page) || 0;
+  const chapter = chapterOr(params.chapter);
+  const pages = chapter.chapter.pages;
+  const index = Math.min(Number(params.page) || 0, pages.length - 1);
   const page = pages[index];
   const topic = topicFor(page.topicId);
   const [step, setStep] = useState(0);
@@ -23,7 +25,7 @@ export default function Check({ profile, params, go }) {
     setPicked(i);
     queueFor(profile).enqueue({ type: 'check_answer', page_id: page.id, topic_id: topic.id, payload: { question_id: q.id, choice: i, correct, attempt: 1 } });
     if (!correct) {
-      setTimeout(() => go('help', { page: index, questionId: q.id, choice: i }, { replace: true }), 900);
+      setTimeout(() => go('help', { chapter: chapter.id, page: index, questionId: q.id, choice: i }, { replace: true }), 900);
     }
   };
   const next = () => {
@@ -38,13 +40,13 @@ export default function Check({ profile, params, go }) {
 
   return (
     <>
-      <TopBar title={`Quick check, page ${index + 1}`} onBack={() => go('reader', { page: index }, { replace: true })} />
+      <TopBar title={`Quick check, page ${index + 1}`} onBack={() => go('reader', { chapter: chapter.id, page: index }, { replace: true })} />
       <main className="screen">
         {done ? (
           <section className="card" role="status">
             <h1>Yes! You got both.</h1>
             <p>You understand "{topic.title}". Keep going.</p>
-            <button type="button" className="btn primary" onClick={() => go('reader', { page: Math.min(index + 1, pages.length - 1) }, { replace: true })}>
+            <button type="button" className="btn primary" onClick={() => go('reader', { chapter: chapter.id, page: Math.min(index + 1, pages.length - 1) }, { replace: true })}>
               {index + 1 < pages.length ? 'Next page' : 'Back to the chapter'}
             </button>
           </section>

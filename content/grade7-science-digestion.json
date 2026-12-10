@@ -1,0 +1,139 @@
+{
+  "version": "g7sci-digestion-v1",
+  "grade": 7,
+  "subject": "Science",
+  "suggestions": ["Why does roti taste sweet when I chew it?", "What does the stomach acid do?", "What is chewing the cud?"],
+  "chapter": {
+    "id": "g7-sci-digestion",
+    "title": "How our body uses food",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "dig-p1",
+        "topicId": "dig-t1",
+        "title": "Digestion starts in the mouth",
+        "paragraphs": [
+          "The food we eat must be broken into very small pieces before the body can use it. This breaking down of food is called digestion.",
+          "Digestion starts in the mouth. Our teeth cut, tear and grind the food. Front teeth cut, and back teeth grind, like a chakki grinds grain.",
+          "Saliva is the juice in our mouth. Saliva makes food wet and soft, so it is easy to swallow. Saliva also starts to change starch into sugar.",
+          "Chew a piece of roti for a long time and it starts to taste a little sweet. That is saliva at work."
+        ]
+      },
+      {
+        "id": "dig-p2",
+        "topicId": "dig-t2",
+        "title": "The food pipe and the stomach",
+        "paragraphs": [
+          "When we swallow, food goes down a long tube called the food pipe. The food pipe joins the mouth to the stomach.",
+          "The stomach is a bag made of muscle. It churns the food, the way a mathani churns curd to make butter.",
+          "The stomach makes an acid and digestive juices. The acid kills many germs in the food. The juices start to break down proteins, like those in dal.",
+          "Food stays in the stomach for a few hours before it moves on."
+        ]
+      },
+      {
+        "id": "dig-p3",
+        "topicId": "dig-t3",
+        "title": "The small and large intestine",
+        "paragraphs": [
+          "From the stomach, food goes into the small intestine. It is a long, coiled tube, about 6 to 7 metres long in a grown-up.",
+          "Here, juices from the liver and pancreas finish digesting the food. The digested food passes through the walls of the small intestine into the blood. This is called absorption.",
+          "The blood carries the food to every part of the body. The body uses it for energy, growth and repair.",
+          "Food that cannot be digested goes into the large intestine. The large intestine takes in water from it. What is left leaves the body as waste."
+        ]
+      },
+      {
+        "id": "dig-p4",
+        "topicId": "dig-t4",
+        "title": "How cows digest grass, and keeping well",
+        "paragraphs": [
+          "Cows, buffaloes and goats eat grass quickly and swallow it without much chewing. The grass goes into the first part of the stomach, called the rumen.",
+          "Later, when the animal rests, it brings small lumps of grass back into its mouth and chews again. This is called chewing the cud. Animals that do this are called ruminants.",
+          "Our digestion also needs care. Dirty water and uncovered food can carry germs that cause diarrhoea. In diarrhoea, the body loses a lot of water.",
+          "A child with diarrhoea should drink ORS, which is clean water with the right amount of salt and sugar, and see a health worker."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "dig-t1",
+      "pageId": "dig-p1",
+      "title": "Digestion begins in the mouth",
+      "keySentence": "This breaking down of food is called digestion.",
+      "checks": [
+        { "id": "dig-t1c1", "q": "What is digestion?", "options": ["Cooking food on a chulha", "Breaking food into very small pieces the body can use", "Washing food before eating"], "answer": 1 },
+        { "id": "dig-t1c2", "q": "What does saliva do?", "options": ["Makes food wet and soft, and starts changing starch into sugar", "Makes food hard", "Turns food into water"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "dig-t1p1", "q": "Which teeth grind food?", "options": ["Front teeth", "Back teeth", "No teeth grind food"], "answer": 1 },
+        { "id": "dig-t1p2", "q": "Why does roti taste a little sweet after long chewing?", "options": ["Roti has sugar added", "Our teeth are sweet", "Saliva changes starch into sugar"], "answer": 2 },
+        { "id": "dig-t1p3", "q": "Where does digestion start?", "options": ["In the mouth", "In the stomach", "In the large intestine"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Digestion means breaking food into tiny pieces the body can use. It starts in the mouth. Teeth cut and grind the food. Saliva makes food soft and starts changing starch into sugar.",
+        "analogy": "Think of making flour. Whole grain is too big to make roti, so it goes to the chakki. Our teeth are like the chakki. Saliva is like the water that turns flour into soft dough.",
+        "remember": "Digestion starts in the mouth, with teeth and saliva."
+      }
+    },
+    {
+      "id": "dig-t2",
+      "pageId": "dig-p2",
+      "title": "Food pipe and stomach",
+      "keySentence": "The food pipe joins the mouth to the stomach.",
+      "checks": [
+        { "id": "dig-t2c1", "q": "What does the food pipe join?", "options": ["The nose and the lungs", "The stomach and the heart", "The mouth and the stomach"], "answer": 2 },
+        { "id": "dig-t2c2", "q": "What does the acid in the stomach do?", "options": ["Kills many germs in the food", "Makes food sweet", "Turns food green"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "dig-t2p1", "q": "The stomach churns food like…", "options": ["a well filling with rain", "a mathani churning curd", "a bullock cart on a road"], "answer": 1 },
+        { "id": "dig-t2p2", "q": "Stomach juices start to break down…", "options": ["proteins, like those in dal", "only water", "only salt"], "answer": 0 },
+        { "id": "dig-t2p3", "q": "What is the stomach made of?", "options": ["Bone", "Muscle", "Hair"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "When we swallow, food goes down the food pipe to the stomach. The stomach is made of muscle and churns the food. Its acid kills germs, and its juices start to break down proteins.",
+        "analogy": "Making butter at home, we churn curd with a mathani again and again. The stomach does the same with food. It keeps mixing it with its juices until the food is soft and mushy.",
+        "remember": "Food pipe takes food down. Stomach churns it and kills germs."
+      }
+    },
+    {
+      "id": "dig-t3",
+      "pageId": "dig-p3",
+      "title": "Intestines and absorption",
+      "keySentence": "The digested food passes through the walls of the small intestine into the blood.",
+      "checks": [
+        { "id": "dig-t3c1", "q": "Where does digested food pass into the blood?", "options": ["In the mouth", "In the small intestine", "In the food pipe"], "answer": 1 },
+        { "id": "dig-t3c2", "q": "What does the large intestine take in from leftover food?", "options": ["Water", "Sugar", "Air"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "dig-t3p1", "q": "What is absorption?", "options": ["Chewing food", "Swallowing water", "Digested food passing into the blood"], "answer": 2 },
+        { "id": "dig-t3p2", "q": "What does the blood do with digested food?", "options": ["Carries it to every part of the body", "Throws it all away", "Keeps it in the stomach"], "answer": 0 },
+        { "id": "dig-t3p3", "q": "Which part is a long, coiled tube?", "options": ["The stomach", "The mouth", "The small intestine"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "In the small intestine, digestion finishes. The digested food goes through its walls into the blood. This is absorption. The blood takes the food all over the body. The large intestine takes water from what is left.",
+        "analogy": "Think of a field with water channels. Water from the canal soaks into the soil all along the channel. Digested food soaks into the blood all along the small intestine, and the blood carries it everywhere.",
+        "remember": "Small intestine: food goes into the blood. Large intestine: takes back water."
+      }
+    },
+    {
+      "id": "dig-t4",
+      "pageId": "dig-p4",
+      "title": "Ruminants and healthy digestion",
+      "keySentence": "Animals that do this are called ruminants.",
+      "checks": [
+        { "id": "dig-t4c1", "q": "What is chewing the cud?", "options": ["Eating mud", "Bringing grass back to the mouth to chew again", "Drinking water very fast"], "answer": 1 },
+        { "id": "dig-t4c2", "q": "What should a child with diarrhoea drink?", "options": ["ORS, and see a health worker", "Nothing at all", "Only cold drinks"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "dig-t4p1", "q": "Animals that chew the cud are called…", "options": ["insects", "autotrophs", "ruminants"], "answer": 2 },
+        { "id": "dig-t4p2", "q": "What is the first part of a cow's stomach called?", "options": ["The rumen", "The liver", "The food pipe"], "answer": 0 },
+        { "id": "dig-t4p3", "q": "How can germs that cause diarrhoea reach us?", "options": ["Through sunlight", "Through dirty water and uncovered food", "Through reading books"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Cows and goats swallow grass quickly. It goes to the rumen. Later they bring it back to the mouth and chew again. This is chewing the cud. To keep our own digestion healthy, we need clean water and covered food.",
+        "analogy": "A cow is like a farmer who quickly collects all the harvest in the day, then sits in the evening and cleans the grain bit by bit. The cow eats fast first and chews properly later.",
+        "remember": "Ruminants chew the cud. Clean water keeps our stomach well."
+      }
+    }
+  ]
+}

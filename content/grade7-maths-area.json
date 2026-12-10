@@ -1,0 +1,150 @@
+{
+  "version": "g7math-area-v1",
+  "grade": 7,
+  "subject": "Maths",
+  "suggestions": ["How are perimeter and area different?", "How do I find the area of a room?", "How much fence does a field need?"],
+  "chapter": {
+    "id": "g7-math-area",
+    "title": "Perimeter and area",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "area-p1",
+        "topicId": "area-t1",
+        "title": "Perimeter: the distance around",
+        "paragraphs": [
+          "A farmer wants to put a fence around his field. The length of fence he needs is the perimeter of the field.",
+          "The perimeter is the total length of the boundary of a shape. To find it, add the lengths of all the sides.",
+          "For a rectangle, perimeter = 2 × (length + breadth). For a square, perimeter = 4 × side."
+        ],
+        "example": {
+          "problem": "A field is 30 m long and 20 m wide. How much fence is needed to go around it?",
+          "steps": ["Perimeter of a rectangle = 2 × (length + breadth).", "2 × (30 + 20) = 2 × 50", "2 × 50 = 100"],
+          "answer": "100 m of fence is needed."
+        }
+      },
+      {
+        "id": "area-p2",
+        "topicId": "area-t2",
+        "title": "Area: the space inside",
+        "paragraphs": [
+          "Area is the amount of surface a shape covers. The floor you sweep and the field you plough both have area.",
+          "Area is measured in square units, like square centimetres (cm²) or square metres (m²). A square metre is a square with each side 1 metre long.",
+          "Two shapes can have the same perimeter but different areas. A long, thin field and a square field may need the same fence, but the square one has more land inside."
+        ]
+      },
+      {
+        "id": "area-p3",
+        "topicId": "area-t3",
+        "title": "Area of rectangles and squares",
+        "paragraphs": [
+          "The area of a rectangle is its length multiplied by its breadth. The area of a square is its side multiplied by itself.",
+          "A room 4 m long and 3 m wide has an area of 4 × 3 = 12 square metres.",
+          "If one tile covers 1 square metre, we need 12 tiles for this floor."
+        ],
+        "example": {
+          "problem": "A square vegetable bed has a side of 5 m. What is its area?",
+          "steps": ["Area of a square = side × side.", "5 × 5 = 25"],
+          "answer": "25 square metres (25 m²)."
+        }
+      },
+      {
+        "id": "area-p4",
+        "topicId": "area-t4",
+        "title": "Using area in daily life",
+        "paragraphs": [
+          "Farmers buy seed and fertiliser by the area of their land. A bigger field needs more seed.",
+          "Painters charge by the area of the wall. Area tells us how much paint is needed.",
+          "To find the area of a shape made of rectangles, break it into rectangles, find each area, and add."
+        ],
+        "example": {
+          "problem": "Painting costs ₹10 for each square metre. A wall is 5 m long and 3 m high. What is the cost?",
+          "steps": ["Area of the wall = 5 × 3 = 15 square metres.", "Cost = 15 × ₹10 = ₹150."],
+          "answer": "The cost is ₹150."
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "area-t1",
+      "pageId": "area-p1",
+      "title": "Perimeter",
+      "keySentence": "The perimeter is the total length of the boundary of a shape.",
+      "checks": [
+        { "id": "area-t1c1", "q": "What is perimeter?", "options": ["The space inside a shape", "The total length of the boundary", "The colour of a shape"], "answer": 1 },
+        { "id": "area-t1c2", "q": "A field is 30 m long and 20 m wide. What is its perimeter?", "options": ["50 m", "600 m", "100 m"], "answer": 2 }
+      ],
+      "practice": [
+        { "id": "area-t1p1", "q": "Perimeter of a square with side 6 m is…", "options": ["24 m", "36 m", "12 m"], "answer": 0 },
+        { "id": "area-t1p2", "q": "A fence around a field measures its…", "options": ["area", "perimeter", "weight"], "answer": 1 },
+        { "id": "area-t1p3", "q": "A rectangle is 5 cm long and 2 cm wide. Its perimeter is…", "options": ["10 cm", "7 cm", "14 cm"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Perimeter is the distance all the way around a shape. Add all the sides. For a rectangle, it is 2 × (length + breadth). For a square, it is 4 × side.",
+        "analogy": "Walk along the edge of your field until you come back to where you started. The distance you walked is the perimeter. It is how much fence or rope you would need.",
+        "remember": "Perimeter: walk around the edge and add the sides."
+      }
+    },
+    {
+      "id": "area-t2",
+      "pageId": "area-p2",
+      "title": "What area means",
+      "keySentence": "Area is the amount of surface a shape covers.",
+      "checks": [
+        { "id": "area-t2c1", "q": "What is area?", "options": ["The amount of surface a shape covers", "The length of the fence", "The height of a wall only"], "answer": 0 },
+        { "id": "area-t2c2", "q": "Area is measured in…", "options": ["kilograms", "square units, like m²", "litres"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "area-t2p1", "q": "A square metre is a square with each side…", "options": ["1 metre", "10 metres", "1 centimetre"], "answer": 0 },
+        { "id": "area-t2p2", "q": "Can two fields with the same perimeter have different areas?", "options": ["No, never", "Yes", "Only if they are round"], "answer": 1 },
+        { "id": "area-t2p3", "q": "Sweeping the whole floor covers its…", "options": ["perimeter", "area", "corner"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Area is how much surface a shape covers. It is measured in square units, like square metres. Two shapes can have the same perimeter but a different area inside.",
+        "analogy": "When you spread a dari on the floor, the dari covers some area of the floor. The fence around a field is the perimeter, but the land you plough inside is the area.",
+        "remember": "Area: the surface inside, in square units."
+      }
+    },
+    {
+      "id": "area-t3",
+      "pageId": "area-p3",
+      "title": "Area of rectangles and squares",
+      "keySentence": "The area of a rectangle is its length multiplied by its breadth.",
+      "checks": [
+        { "id": "area-t3c1", "q": "A room is 4 m long and 3 m wide. What is its area?", "options": ["7 square metres", "14 square metres", "12 square metres"], "answer": 2 },
+        { "id": "area-t3c2", "q": "A square bed has a side of 5 m. What is its area?", "options": ["25 m²", "20 m²", "10 m²"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "area-t3p1", "q": "Area of a rectangle =", "options": ["length + breadth", "length × breadth", "2 × length"], "answer": 1 },
+        { "id": "area-t3p2", "q": "A rectangle is 6 cm by 2 cm. Its area is…", "options": ["12 cm²", "8 cm²", "16 cm²"], "answer": 0 },
+        { "id": "area-t3p3", "q": "Each tile covers 1 m². How many tiles for a 3 m by 3 m floor?", "options": ["6", "12", "9"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "For a rectangle, multiply the length by the breadth. A 4 m by 3 m room has 4 × 3 = 12 square metres. For a square, multiply the side by itself.",
+        "analogy": "Plant seedlings in rows: 4 rows with 3 seedlings in each row makes 4 × 3 = 12 seedlings. Area counts square metres in rows the same way.",
+        "remember": "Rectangle: length × breadth. Square: side × side."
+      }
+    },
+    {
+      "id": "area-t4",
+      "pageId": "area-p4",
+      "title": "Area in daily life",
+      "keySentence": "To find the area of a shape made of rectangles, break it into rectangles, find each area, and add.",
+      "checks": [
+        { "id": "area-t4c1", "q": "Painting costs ₹10 per m². A wall is 5 m by 3 m. What is the cost?", "options": ["₹80", "₹150", "₹15"], "answer": 1 },
+        { "id": "area-t4c2", "q": "How do we find the area of a shape made of rectangles?", "options": ["Break it into rectangles and add their areas", "Measure only one side", "Add all the sides"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "area-t4p1", "q": "Why does a bigger field need more seed?", "options": ["It has more area", "It has more corners", "It is further away"], "answer": 0 },
+        { "id": "area-t4p2", "q": "An L-shape is made of rectangles of 6 m² and 4 m². Its area is…", "options": ["24 m²", "2 m²", "10 m²"], "answer": 2 },
+        { "id": "area-t4p3", "q": "Painters charge by the…", "options": ["perimeter of the wall", "area of the wall", "colour of the wall"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "We use area to work out how much seed, paint or tiles we need. If a shape is made of rectangles, find the area of each rectangle and add them up.",
+        "analogy": "If your home has two rooms, you find the floor area of each room and add them to know how big a dari you need for both.",
+        "remember": "Break it into rectangles, find each area, add."
+      }
+    }
+  ]
+}

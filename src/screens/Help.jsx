@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
 import { TopBar } from '../components/ui.jsx';
-import { pages, topicFor, pageIndexOf } from '../lib/content.js';
+import { chapterOr, topicFor, pageIndexOf } from '../lib/content.js';
 import { api } from '../lib/api.js';
 import { queueFor, updateProgress } from '../lib/store.js';
 
-function localFallback(topic) {
-  return { ...topic.fallback, quote: topic.keySentence, page: pageIndexOf(topic.pageId) + 1, source: 'fallback' };
+function localFallback(chapter, topic) {
+  return { ...topic.fallback, quote: topic.keySentence, page: pageIndexOf(chapter, topic.pageId) + 1, source: 'fallback' };
 }
 
 export default function Help({ profile, params, go }) {
-  const index = Number(params.page) || 0;
+  const chapter = chapterOr(params.chapter);
+  const pages = chapter.chapter.pages;
+  const index = Math.min(Number(params.page) || 0, pages.length - 1);
   const page = pages[index];
   const topic = topicFor(page.topicId);
   const [help, setHelp] = useState(null);
@@ -23,7 +25,7 @@ export default function Help({ profile, params, go }) {
     const started = performance.now();
     let alive = true;
     api('explain', { method: 'POST', token: profile.token, timeoutMs: 8000, body: { topicId: topic.id, questionId: params.questionId, choice: params.choice } })
-      .catch(() => localFallback(topic))
+      .catch(() => localFallback(chapter, topic))
       .then((h) => {
         if (!alive) return;
         setHelp(h);
@@ -62,7 +64,7 @@ export default function Help({ profile, params, go }) {
 
   return (
     <>
-      <TopBar title={`Page ${index + 1}, ${topic.title}`} onBack={() => go('reader', { page: index }, { replace: true })} />
+      <TopBar title={`Page ${index + 1}, ${topic.title}`} onBack={() => go('reader', { chapter: chapter.id, page: index }, { replace: true })} />
       <main className="screen tight">
         <h1 style={{ fontSize: 24 }}>Let's see it another way</h1>
         {!help ? (
@@ -107,7 +109,7 @@ export default function Help({ profile, params, go }) {
           <section className="card" role="status">
             <h2>{score >= 2 ? 'Well done!' : 'Good practice!'}</h2>
             <p>{score >= 2 ? `You got ${score} of 3 on the first try.` : 'You worked through all 3. Read the page once more and it will feel easier.'}</p>
-            <button type="button" className="btn primary" onClick={() => go('reader', { page: index }, { replace: true })}>Back to page {index + 1}</button>
+            <button type="button" className="btn primary" onClick={() => go('reader', { chapter: chapter.id, page: index }, { replace: true })}>Back to page {index + 1}</button>
           </section>
         )}
       </main>

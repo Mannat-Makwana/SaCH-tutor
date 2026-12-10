@@ -28,7 +28,11 @@ export function buildSummary({ events, students, content }) {
 
   const topics = content.topics.map((t) => {
     const firstChecks = of('check_answer').filter((e) => e.topic_id === t.id && (e.payload?.attempt ?? 1) === 1);
-    const practice = of('practice_answer').filter((e) => e.topic_id === t.id);
+    // Chapter-end review answers arrive as practice_answer with kind 'review'
+    // (the events table's type list stays unchanged).
+    const answers = of('practice_answer').filter((e) => e.topic_id === t.id);
+    const practice = answers.filter((e) => e.payload?.kind !== 'review');
+    const review = answers.filter((e) => e.payload?.kind === 'review');
     return {
       topicId: t.id,
       title: t.title,
@@ -36,6 +40,8 @@ export function buildSummary({ events, students, content }) {
       checks: firstChecks.length,
       practicePct: pct(practice.filter((e) => e.payload?.correct).length, practice.length),
       practiced: practice.length,
+      reviewPct: pct(review.filter((e) => e.payload?.correct).length, review.length),
+      reviewed: review.length,
       helped: new Set(of('help_shown').filter((e) => e.topic_id === t.id).map((e) => e.student_id)).size
     };
   });

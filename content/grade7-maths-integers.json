@@ -1,0 +1,153 @@
+{
+  "version": "g7math-integers-v1",
+  "grade": 7,
+  "subject": "Maths",
+  "suggestions": ["Is zero positive or negative?", "Which is bigger, –2 or –7?", "Why is minus times minus a plus?"],
+  "chapter": {
+    "id": "g7-math-integers",
+    "title": "Integers: numbers below zero",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "int-p1",
+        "topicId": "int-t1",
+        "title": "Numbers below zero",
+        "paragraphs": [
+          "We count 1, 2, 3 and so on. But some things can go below zero.",
+          "On a winter night in Ladakh, the temperature can fall to 10 degrees below zero. We write this as –10 °C.",
+          "Numbers like –1, –2 and –3 are called negative numbers. Numbers like 1, 2 and 3 are positive numbers. Zero is neither positive nor negative.",
+          "All these numbers together, the negative numbers, zero and the positive numbers, are called integers."
+        ]
+      },
+      {
+        "id": "int-p2",
+        "topicId": "int-t2",
+        "title": "The number line",
+        "paragraphs": [
+          "We can show integers on a number line. Zero is in the middle. Positive numbers are on the right, and negative numbers are on the left.",
+          "A number further to the right is always bigger. So 3 is bigger than –5, and –2 is bigger than –7.",
+          "Think of a well. Ground level is 0. A bucket 4 metres down is at –4. A bird 4 metres up in a tree is at +4."
+        ],
+        "example": {
+          "problem": "Which is bigger, –3 or –8?",
+          "steps": ["Find –3 and –8 on the number line.", "–3 is to the right of –8.", "The number further to the right is bigger."],
+          "answer": "–3 is bigger than –8."
+        }
+      },
+      {
+        "id": "int-p3",
+        "topicId": "int-t3",
+        "title": "Adding and taking away integers",
+        "paragraphs": [
+          "Think of money. Earning ₹50 is +50. Spending ₹30 is –30.",
+          "Ramu has ₹20 and buys something for ₹30 on credit. Now he owes ₹10. So 20 + (–30) = –10.",
+          "To add a positive number, move right on the number line. To add a negative number, move left.",
+          "Taking away a negative number is the same as adding a positive number. So 5 – (–2) = 5 + 2 = 7."
+        ],
+        "example": {
+          "problem": "Find –4 + 6.",
+          "steps": ["Start at –4 on the number line.", "Adding 6 means moving 6 steps to the right.", "–4, –3, –2, –1, 0, 1, 2. We stop at 2."],
+          "answer": "–4 + 6 = 2"
+        }
+      },
+      {
+        "id": "int-p4",
+        "topicId": "int-t4",
+        "title": "Multiplying integers",
+        "paragraphs": [
+          "3 × (–2) means three lots of –2. That is (–2) + (–2) + (–2) = –6.",
+          "When we multiply a positive and a negative number, the answer is negative.",
+          "When we multiply two negative numbers, the answer is positive. So (–3) × (–4) = 12.",
+          "An easy rule: same signs give a positive answer, and different signs give a negative answer."
+        ],
+        "example": {
+          "problem": "A shopkeeper loses ₹5 on each of 4 broken cups. What is his total profit or loss?",
+          "steps": ["A loss of ₹5 is written as –5.", "For 4 cups, find 4 × (–5).", "Different signs give a negative answer: 4 × (–5) = –20."],
+          "answer": "–20, which means a loss of ₹20."
+        }
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "int-t1",
+      "pageId": "int-p1",
+      "title": "Positive and negative numbers",
+      "keySentence": "Zero is neither positive nor negative.",
+      "checks": [
+        { "id": "int-t1c1", "q": "How do we write 10 degrees below zero?", "options": ["10 °C", "–10 °C", "100 °C"], "answer": 1 },
+        { "id": "int-t1c2", "q": "Is zero positive or negative?", "options": ["Positive", "Negative", "Neither"], "answer": 2 }
+      ],
+      "practice": [
+        { "id": "int-t1p1", "q": "Which of these is a negative number?", "options": ["–7", "7", "0"], "answer": 0 },
+        { "id": "int-t1p2", "q": "Negative numbers, zero and positive numbers together are called…", "options": ["fractions", "integers", "decimals"], "answer": 1 },
+        { "id": "int-t1p3", "q": "A temperature of –5 °C is…", "options": ["5 degrees above zero", "exactly zero", "5 degrees below zero"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Numbers below zero are negative, like –1, –2, –3. Numbers above zero are positive, like 1, 2, 3. Zero is in between, so it is neither. All of them together are integers.",
+        "analogy": "Think of steps at a village well. Ground level is 0. Steps going up are positive. Steps going down into the well are negative. Standing on the ground, you are at zero.",
+        "remember": "Below zero: negative. Above zero: positive. Zero: neither."
+      }
+    },
+    {
+      "id": "int-t2",
+      "pageId": "int-p2",
+      "title": "Comparing on the number line",
+      "keySentence": "A number further to the right is always bigger.",
+      "checks": [
+        { "id": "int-t2c1", "q": "Which is bigger: –2 or –7?", "options": ["–2", "–7", "They are equal"], "answer": 0 },
+        { "id": "int-t2c2", "q": "On a number line, where are negative numbers?", "options": ["On the right of zero", "On the left of zero", "On top of zero"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "int-t2p1", "q": "Which is bigger: 3 or –5?", "options": ["–5", "3", "They are equal"], "answer": 1 },
+        { "id": "int-t2p2", "q": "A bucket 6 metres down a well is at…", "options": ["+6", "0", "–6"], "answer": 2 },
+        { "id": "int-t2p3", "q": "Which is the smallest?", "options": ["–1", "0", "–9"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "On a number line, zero is in the middle. Positive numbers go right and negative numbers go left. A number further right is always bigger. So –2 is bigger than –7.",
+        "analogy": "Think of owing money. Owing ₹2 is better than owing ₹7. So –2 is more than –7. The less you owe, the better off you are.",
+        "remember": "Further right on the number line means bigger."
+      }
+    },
+    {
+      "id": "int-t3",
+      "pageId": "int-p3",
+      "title": "Adding and subtracting integers",
+      "keySentence": "To add a positive number, move right on the number line.",
+      "checks": [
+        { "id": "int-t3c1", "q": "What is 20 + (–30)?", "options": ["50", "–10", "10"], "answer": 1 },
+        { "id": "int-t3c2", "q": "To add a negative number on the number line, we move…", "options": ["left", "right", "nowhere"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "int-t3p1", "q": "What is –4 + 6?", "options": ["–10", "10", "2"], "answer": 2 },
+        { "id": "int-t3p2", "q": "What is 5 – (–2)?", "options": ["7", "3", "–7"], "answer": 0 },
+        { "id": "int-t3p3", "q": "Spending ₹30 can be written as…", "options": ["+30", "–30", "0"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "On the number line, adding a positive number moves you right. Adding a negative number moves you left. Taking away a negative is the same as adding a positive. So 5 – (–2) = 7.",
+        "analogy": "Think of money in your pocket. Earning is like plus, spending is like minus. If someone takes away a debt you owed, you are richer. Taking away a minus makes a plus.",
+        "remember": "Add positive: go right. Add negative: go left."
+      }
+    },
+    {
+      "id": "int-t4",
+      "pageId": "int-p4",
+      "title": "Multiplying integers",
+      "keySentence": "When we multiply a positive and a negative number, the answer is negative.",
+      "checks": [
+        { "id": "int-t4c1", "q": "What is 3 × (–2)?", "options": ["6", "–6", "–5"], "answer": 1 },
+        { "id": "int-t4c2", "q": "What is (–3) × (–4)?", "options": ["12", "–12", "–7"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "int-t4p1", "q": "Two numbers with different signs multiply to give…", "options": ["a positive answer", "zero always", "a negative answer"], "answer": 2 },
+        { "id": "int-t4p2", "q": "What is 4 × (–5)?", "options": ["–20", "20", "–9"], "answer": 0 },
+        { "id": "int-t4p3", "q": "What is (–2) × (–5)?", "options": ["–10", "10", "–7"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Multiplying is adding the same number many times. 3 × (–2) is (–2) three times, which is –6. Same signs give a positive answer. Different signs give a negative answer.",
+        "analogy": "If you lose ₹2 every day for 3 days, you have lost ₹6 in all. Losing again and again adds up to a bigger loss. That is why 3 × (–2) = –6.",
+        "remember": "Same signs: positive. Different signs: negative."
+      }
+    }
+  ]
+}

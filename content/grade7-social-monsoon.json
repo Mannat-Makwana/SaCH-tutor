@@ -1,0 +1,138 @@
+{
+  "version": "g7ss-monsoon-v1",
+  "grade": 7,
+  "subject": "Social Science",
+  "suggestions": ["How are weather and climate different?", "Why does the monsoon come?", "What is humidity?"],
+  "chapter": {
+    "id": "g7-ss-monsoon",
+    "title": "Weather, climate and the monsoon",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "mon-p1",
+        "topicId": "mon-t1",
+        "title": "Weather and climate",
+        "paragraphs": [
+          "Weather is what the air around us is like on one day. It may be hot or cold, sunny or cloudy, rainy or dry, windy or still.",
+          "Weather can change in a few hours. A sunny morning can turn into a stormy evening.",
+          "Climate is the usual pattern of weather in a place over many years. Rajasthan has a hot, dry climate. Kerala has a warm, wet climate."
+        ]
+      },
+      {
+        "id": "mon-p2",
+        "topicId": "mon-t2",
+        "title": "What makes the weather",
+        "paragraphs": [
+          "Temperature tells us how hot or cold the air is.",
+          "Humidity is the amount of water vapour in the air. On humid days, sweat does not dry easily and we feel sticky.",
+          "Wind is moving air. Air moves from places of high pressure to places of low pressure.",
+          "Weather offices measure rain with a rain gauge and temperature with a thermometer. They use these readings to give the weather forecast."
+        ]
+      },
+      {
+        "id": "mon-p3",
+        "topicId": "mon-t3",
+        "title": "The monsoon arrives",
+        "paragraphs": [
+          "In summer, the land in India becomes very hot. Air over the land rises, and moist winds blow in from the sea to take its place.",
+          "These moist winds are the monsoon winds. They bring rain to most of India from June to September.",
+          "The monsoon usually reaches Kerala around the start of June. Then it moves north across the country.",
+          "Some places, like Mawsynram in Meghalaya, get very heavy rain. Others, like western Rajasthan, get very little."
+        ]
+      },
+      {
+        "id": "mon-p4",
+        "topicId": "mon-t4",
+        "title": "Why the monsoon matters",
+        "paragraphs": [
+          "Many farmers grow kharif crops, like rice, cotton and maize, in the monsoon season.",
+          "Good rain fills wells, ponds and rivers. When the rain fails, there can be a drought, and crops dry up.",
+          "Too much rain at once can cause floods, which damage homes and fields.",
+          "That is why the whole country waits for the monsoon every year."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "mon-t1",
+      "pageId": "mon-p1",
+      "title": "Weather and climate",
+      "keySentence": "Climate is the usual pattern of weather in a place over many years.",
+      "checks": [
+        { "id": "mon-t1c1", "q": "What is weather?", "options": ["What the air is like on one day", "The pattern over many years", "The shape of the land"], "answer": 0 },
+        { "id": "mon-t1c2", "q": "What is climate?", "options": ["Today's rain", "The usual pattern of weather over many years", "One cold morning"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "mon-t1p1", "q": "'It is cloudy and windy today.' This describes the…", "options": ["climate", "weather", "soil"], "answer": 1 },
+        { "id": "mon-t1p2", "q": "Rajasthan has a climate that is…", "options": ["hot and dry", "cold and wet", "snowy all year"], "answer": 0 },
+        { "id": "mon-t1p3", "q": "Which can change in a few hours?", "options": ["Climate", "Mountains", "Weather"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Weather is the state of the air on one day, and it can change quickly. Climate is the usual weather of a place over many years. Kerala's climate is warm and wet.",
+        "analogy": "What you eat today is like the weather; it changes from day to day. What your family usually eats every year, like rice in Kerala or bajra in Rajasthan, is like the climate.",
+        "remember": "Weather: one day. Climate: many years."
+      }
+    },
+    {
+      "id": "mon-t2",
+      "pageId": "mon-p2",
+      "title": "Temperature, humidity and wind",
+      "keySentence": "Humidity is the amount of water vapour in the air.",
+      "checks": [
+        { "id": "mon-t2c1", "q": "What is humidity?", "options": ["How hot the air is", "The amount of water vapour in the air", "How fast the wind blows"], "answer": 1 },
+        { "id": "mon-t2c2", "q": "Wind moves from…", "options": ["high pressure to low pressure", "low pressure to high pressure", "the moon to the earth"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mon-t2p1", "q": "What measures rain?", "options": ["A thermometer", "A clock", "A rain gauge"], "answer": 2 },
+        { "id": "mon-t2p2", "q": "On a humid day, sweat…", "options": ["dries very fast", "does not dry easily", "turns into ice"], "answer": 1 },
+        { "id": "mon-t2p3", "q": "Wind is…", "options": ["moving air", "falling water", "heat from the ground"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Temperature tells how hot the air is. Humidity is how much water vapour is in the air. Wind is moving air, going from high pressure to low pressure. Weather offices measure these to forecast the weather.",
+        "analogy": "Wet clothes on a line dry fast on a dry, windy day. On a humid, still day before the rain, they stay damp for hours, because the air is already full of water vapour.",
+        "remember": "Humidity: water vapour in the air. Wind: moving air."
+      }
+    },
+    {
+      "id": "mon-t3",
+      "pageId": "mon-p3",
+      "title": "Monsoon winds",
+      "keySentence": "They bring rain to most of India from June to September.",
+      "checks": [
+        { "id": "mon-t3c1", "q": "In which months does the monsoon bring rain to most of India?", "options": ["December to February", "June to September", "March to May"], "answer": 1 },
+        { "id": "mon-t3c2", "q": "Where does the monsoon usually reach first?", "options": ["Kerala", "Kashmir", "Rajasthan"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mon-t3p1", "q": "Monsoon winds blow in from…", "options": ["the desert", "the mountains", "the sea"], "answer": 2 },
+        { "id": "mon-t3p2", "q": "Which place gets very heavy rain?", "options": ["Mawsynram", "Western Rajasthan", "The Thar desert"], "answer": 0 },
+        { "id": "mon-t3p3", "q": "Why do moist winds blow towards the land in summer?", "options": ["The land is cold", "Hot air over the land rises", "The sea is empty"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "In summer the land gets very hot and the air above it rises. Moist winds from the sea rush in. These monsoon winds bring rain from June to September, starting in Kerala and moving north.",
+        "analogy": "When you open a window in a hot, closed room, cool air rushes in. The hot land is like that room, and the moist sea air rushes in, bringing clouds and rain.",
+        "remember": "Monsoon: moist sea winds, June to September, starting in Kerala."
+      }
+    },
+    {
+      "id": "mon-t4",
+      "pageId": "mon-p4",
+      "title": "Monsoon and farming",
+      "keySentence": "When the rain fails, there can be a drought, and crops dry up.",
+      "checks": [
+        { "id": "mon-t4c1", "q": "What can happen when the monsoon rain fails?", "options": ["A flood", "A drought", "Snowfall"], "answer": 1 },
+        { "id": "mon-t4c2", "q": "Which of these is a kharif crop?", "options": ["Rice", "Wheat grown in winter", "Mustard grown in winter"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mon-t4p1", "q": "Too much rain at once can cause…", "options": ["a drought", "floods", "a desert"], "answer": 1 },
+        { "id": "mon-t4p2", "q": "Kharif crops are grown in the…", "options": ["monsoon season", "coldest month", "dry summer only"], "answer": 0 },
+        { "id": "mon-t4p3", "q": "Good monsoon rain fills…", "options": ["only the sea", "wells, ponds and rivers", "nothing"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Many farmers depend on monsoon rain to grow kharif crops like rice, cotton and maize. Good rain fills wells and ponds. Too little rain causes drought. Too much causes floods.",
+        "analogy": "A family's whole year can depend on the monsoon, like a pot that must be filled once for the whole year. If it fills too little or overflows, the year becomes hard.",
+        "remember": "Too little rain: drought. Too much rain: floods."
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon, Sheet, Stitch, StitchPath } from '../components/ui.jsx';
-import { content, pages } from '../lib/content.js';
+import { chapterOr } from '../lib/content.js';
 import { countWords, createPageTimer, expectedSeconds, isOver, shouldOffer } from '../lib/strugglePolicy.js';
 import { getProgress, queueFor, updateProgress } from '../lib/store.js';
 
@@ -13,11 +13,29 @@ const markOffered = (sid, pageId) => {
   try { sessionStorage.setItem(offeredKey(sid), JSON.stringify({ ...getOffered(sid), [pageId]: true })); } catch { /* ignore */ }
 };
 
+export function ExampleBox({ example }) {
+  return (
+    <section className="example" aria-label="Try it step by step">
+      <span className="example-label">Try it step by step</span>
+      <p className="example-problem">{example.problem}</p>
+      <ol className="steps">
+        {example.steps.map((s, i) => (
+          <li key={i}><span className="n">{i + 1}</span><span>{s}</span></li>
+        ))}
+      </ol>
+      <p className="example-answer">{example.answer}</p>
+    </section>
+  );
+}
+
 export default function Reader({ profile, params, go }) {
+  const chapter = chapterOr(params.chapter);
+  const pages = chapter.chapter.pages;
   const index = Math.max(0, Math.min(Number(params.page) || 0, pages.length - 1));
   const page = pages[index];
   const mode = profile?.class?.timerMode || 'demo';
-  const expected = expectedSeconds({ mode, demoSeconds: profile?.class?.demoSeconds, words: countWords([page.title, ...page.paragraphs]) });
+  const exampleText = page.example ? [page.example.problem, ...page.example.steps, page.example.answer] : [];
+  const expected = expectedSeconds({ mode, demoSeconds: profile?.class?.demoSeconds, words: countWords([page.title, ...page.paragraphs, ...exampleText]) });
   const [sheet, setSheet] = useState(false);
   const [declined, setDeclined] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -33,7 +51,7 @@ export default function Reader({ profile, params, go }) {
     recorded.current = true;
     const s = timer.current.visibleSeconds();
     log('page_time', { visible_seconds: s, expected_seconds: expected, over: isOver(s, expected), mode });
-    updateProgress(profile.studentId, (p) => ({ ...p, lastPage: index, pagesRead: { ...p.pagesRead, [page.id]: true } }));
+    updateProgress(profile.studentId, (p) => ({ ...p, lastChapter: chapter.id, lastPageBy: { ...p.lastPageBy, [chapter.id]: index }, pagesRead: { ...p.pagesRead, [page.id]: true } }));
   };
 
   useEffect(() => {
@@ -41,7 +59,7 @@ export default function Reader({ profile, params, go }) {
     timer.current = createPageTimer();
     timer.current.start(document.visibilityState === 'visible');
     recorded.current = false;
-    updateProgress(profile.studentId, (p) => ({ ...p, lastPage: index }));
+    updateProgress(profile.studentId, (p) => ({ ...p, lastChapter: chapter.id, lastPageBy: { ...p.lastPageBy, [chapter.id]: index } }));
     const onVis = () => timer.current.setVisible(document.visibilityState === 'visible');
     document.addEventListener('visibilitychange', onVis);
     const tick = setInterval(() => {
@@ -79,7 +97,7 @@ export default function Reader({ profile, params, go }) {
       setSpeaking(false);
       return;
     }
-    const u = new SpeechSynthesisUtterance([page.title, ...page.paragraphs].join('. '));
+    const u = new SpeechSynthesisUtterance([page.title, ...page.paragraphs, ...exampleText].join('. '));
     u.lang = 'en-IN';
     u.rate = 0.9;
     u.onend = () => setSpeaking(false);
@@ -89,15 +107,19 @@ export default function Reader({ profile, params, go }) {
     setSpeaking(true);
   };
 
+  const toChapters = () => go('subject', { subject: chapter.subjectId }, { replace: true });
   const toPage = (i) => {
     recordTime();
-    if (i < 0) return go('home', {}, { replace: true });
-    if (i >= pages.length) return go('progress', { finished: true }, { replace: true });
-    go('reader', { page: i }, { replace: true });
+    if (i < 0) return toChapters();
+    if (i >= pages.length) {
+      updateProgress(profile.studentId, (p) => ({ ...p, finished: { ...p.finished, [chapter.id]: true } }));
+      return go('review', { chapter: chapter.id }, { replace: true });
+    }
+    go('reader', { chapter: chapter.id, page: i }, { replace: true });
   };
   const accept = () => {
     log('check_accepted');
-    go('check', { page: index });
+    go('check', { chapter: chapter.id, page: index });
   };
   const decline = () => {
     log('check_declined');
@@ -109,10 +131,10 @@ export default function Reader({ profile, params, go }) {
     <>
       <header className="topbar" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 6, padding: '6px 16px 12px 8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button type="button" className="iconbtn" aria-label="Back to home" onClick={() => { recordTime(); go('home', {}, { replace: true }); }}>
+          <button type="button" className="iconbtn" aria-label="Back to chapters" onClick={() => { recordTime(); toChapters(); }}>
             <Icon name="back" />
           </button>
-          <span className="title">{content.subject}, {content.chapter.title}</span>
+          <span className="title">{chapter.subjectName}, {chapter.chapter.title}</span>
           <span className="chip mitti">Page {index + 1} of {pages.length}</span>
         </div>
         <div style={{ paddingLeft: 12 }}>
@@ -125,6 +147,7 @@ export default function Reader({ profile, params, go }) {
         {page.paragraphs.map((t, i) => (
           <p key={i}>{t}</p>
         ))}
+        {page.example && <ExampleBox example={page.example} />}
       </main>
 
       <footer className="bottombar">
@@ -132,7 +155,7 @@ export default function Reader({ profile, params, go }) {
           <button type="button" className="btn pill" onClick={speak} aria-pressed={speaking}>
             <Icon name={speaking ? 'stop' : 'speak'} size={18} /> {speaking ? 'Stop' : 'Read aloud'}
           </button>
-          <button type="button" className="btn pill" onClick={() => go('doubt', { page: index })}>
+          <button type="button" className="btn pill" onClick={() => go('doubt', { chapter: chapter.id, page: index })}>
             <Icon name="chat" size={18} /> Ask a doubt
           </button>
         </div>

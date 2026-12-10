@@ -55,4 +55,19 @@ describe('buildSummary', () => {
     expect(s.doubts.recent[0]).toMatchObject({ doubtId: 'd2', reported: true, firstName: 'Asha' });
   });
   it('counts active readers', () => expect(s.readers).toBe(2));
+  it('keeps chapter-review answers out of practice and scores them separately', () => {
+    const withReview = buildSummary({
+      events: [
+        ...events,
+        ev('s2', 'practice_answer', { topic_id: 't2', payload: { kind: 'review', correct: true } }),
+        ev('s1', 'practice_answer', { topic_id: 't2', payload: { kind: 'review', correct: false } })
+      ],
+      students,
+      content
+    });
+    const t2 = withReview.topics.find((t) => t.topicId === 't2');
+    expect(t2.practicePct).toBe(50);
+    expect(t2.reviewPct).toBe(50);
+    expect(t2.reviewed).toBe(2);
+  });
 });

@@ -1,0 +1,136 @@
+{
+  "version": "g7ss-equality-v1",
+  "grade": 7,
+  "subject": "Social Science",
+  "suggestions": ["What is discrimination?", "Who can vote in India?", "What does the Constitution say about equality?"],
+  "chapter": {
+    "id": "g7-ss-equality",
+    "title": "Equality: everyone counts",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "eq-p1",
+        "topicId": "eq-t1",
+        "title": "Equal in dignity",
+        "paragraphs": [
+          "Every person has dignity. Dignity means being treated with respect, as a person who matters.",
+          "Sometimes people are treated badly because of their religion, caste or gender, or because they are poor. This is unfair.",
+          "Treating someone badly because they belong to a certain group is called discrimination."
+        ]
+      },
+      {
+        "id": "eq-p2",
+        "topicId": "eq-t2",
+        "title": "What the Constitution says",
+        "paragraphs": [
+          "The Constitution of India is the book of our country's most important rules. It came into force on 26 January 1950. We celebrate this day as Republic Day.",
+          "The Constitution says that every person is equal before the law. The law is the same for the rich and the poor.",
+          "It says nobody can be stopped from using a public well, a shop or a public place because of religion, caste, gender or place of birth.",
+          "It also ended untouchability. Treating anyone as untouchable is a crime."
+        ]
+      },
+      {
+        "id": "eq-p3",
+        "topicId": "eq-t3",
+        "title": "One person, one vote",
+        "paragraphs": [
+          "In India, every citizen who is 18 years or older can vote. This is called universal adult franchise.",
+          "The vote of a rich landowner and the vote of a farm worker count the same. Each person has one vote.",
+          "Voting lets people choose who will govern them, from the panchayat to Parliament."
+        ]
+      },
+      {
+        "id": "eq-p4",
+        "topicId": "eq-t4",
+        "title": "Making equality real",
+        "paragraphs": [
+          "Laws alone do not end unfairness. People's habits must also change.",
+          "The government runs schemes like the midday meal in schools. When children of all families sit and eat together, it helps them see each other as equals.",
+          "Girls and boys have the same right to go to school. Sharing housework, playing together and standing up for a classmate who is teased all help make equality real."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "eq-t1",
+      "pageId": "eq-p1",
+      "title": "Dignity and discrimination",
+      "keySentence": "Treating someone badly because they belong to a certain group is called discrimination.",
+      "checks": [
+        { "id": "eq-t1c1", "q": "What does dignity mean?", "options": ["Being rich", "Being treated with respect, as a person who matters", "Being the tallest"], "answer": 1 },
+        { "id": "eq-t1c2", "q": "Treating someone badly because of their group is called…", "options": ["discrimination", "cooperation", "celebration"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eq-t1p1", "q": "Which of these is discrimination?", "options": ["Sharing lunch with a friend", "Not letting a child play because of their caste", "Helping a classmate read"], "answer": 1 },
+        { "id": "eq-t1p2", "q": "Who has dignity?", "options": ["Only rich people", "Only adults", "Every person"], "answer": 2 },
+        { "id": "eq-t1p3", "q": "Treating people badly because they are poor is…", "options": ["unfair", "a good habit", "a law"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Every person deserves respect. This is called dignity. Treating someone badly because of their religion, caste, gender or because they are poor is called discrimination, and it is unfair.",
+        "analogy": "In a cricket match on the village ground, every player should get a fair turn to bat. Leaving someone out only because of their family or caste is discrimination.",
+        "remember": "Everyone has dignity. Discrimination is unfair."
+      }
+    },
+    {
+      "id": "eq-t2",
+      "pageId": "eq-p2",
+      "title": "Equality in the Constitution",
+      "keySentence": "The Constitution says that every person is equal before the law.",
+      "checks": [
+        { "id": "eq-t2c1", "q": "When did the Constitution of India come into force?", "options": ["15 August 1947", "26 January 1950", "2 October 1869"], "answer": 1 },
+        { "id": "eq-t2c2", "q": "What does 'equal before the law' mean?", "options": ["The law is the same for the rich and the poor", "Only rich people follow laws", "There are no laws"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eq-t2p1", "q": "Can someone be stopped from using a public well because of their caste?", "options": ["Yes", "Only on festivals", "No"], "answer": 2 },
+        { "id": "eq-t2p2", "q": "Treating anyone as untouchable is…", "options": ["a crime", "allowed", "a custom we must keep"], "answer": 0 },
+        { "id": "eq-t2p3", "q": "26 January is celebrated as…", "options": ["Independence Day", "Republic Day", "Children's Day"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "The Constitution is the book of India's most important rules. It began on 26 January 1950. It says everyone is equal before the law, nobody can be kept out of public places, and untouchability is a crime.",
+        "analogy": "The Constitution is like the rule book of a game that every player, big or small, must follow. No player gets special rules just because they are rich.",
+        "remember": "Everyone is equal before the law."
+      }
+    },
+    {
+      "id": "eq-t3",
+      "pageId": "eq-p3",
+      "title": "Universal adult franchise",
+      "keySentence": "This is called universal adult franchise.",
+      "checks": [
+        { "id": "eq-t3c1", "q": "At what age can an Indian citizen vote?", "options": ["12", "18", "30"], "answer": 1 },
+        { "id": "eq-t3c2", "q": "Whose vote counts more, a landowner's or a farm worker's?", "options": ["They count the same", "The landowner's", "The farm worker's"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eq-t3p1", "q": "Every adult citizen having the right to vote is called…", "options": ["universal adult franchise", "discrimination", "a delta"], "answer": 0 },
+        { "id": "eq-t3p2", "q": "How many votes does each person have?", "options": ["Two", "It depends on money", "One"], "answer": 2 },
+        { "id": "eq-t3p3", "q": "Voting lets people…", "options": ["choose who will govern them", "skip school", "pay less tax"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Every Indian citizen aged 18 or more can vote. This is universal adult franchise. Each person has one vote, and every vote counts the same, whether the voter is rich or poor.",
+        "analogy": "When the class chooses its monitor by raising hands, each child's hand counts once, whether the child sits in front or at the back. Voting in India works the same way.",
+        "remember": "One person, one vote, all equal."
+      }
+    },
+    {
+      "id": "eq-t4",
+      "pageId": "eq-p4",
+      "title": "Equality in daily life",
+      "keySentence": "Laws alone do not end unfairness.",
+      "checks": [
+        { "id": "eq-t4c1", "q": "Besides laws, what must change to end unfairness?", "options": ["People's habits", "The weather", "Nothing"], "answer": 0 },
+        { "id": "eq-t4c2", "q": "How does the midday meal help equality?", "options": ["Children of all families sit and eat together", "Only some children are allowed to eat", "It makes school longer"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "eq-t4p1", "q": "Do girls and boys have the same right to go to school?", "options": ["No, only boys", "Yes", "Only in cities"], "answer": 1 },
+        { "id": "eq-t4p2", "q": "Which of these helps make equality real?", "options": ["Teasing a new classmate", "Standing up for a classmate who is teased", "Eating alone always"], "answer": 1 },
+        { "id": "eq-t4p3", "q": "Sharing housework between girls and boys is…", "options": ["a way to make equality real", "against the law", "only for girls"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Laws say everyone is equal, but people's habits must change too. Eating together at the midday meal, girls and boys both going to school, and sharing housework all make equality real.",
+        "analogy": "A rule written on the classroom wall does nothing if no one follows it. Equality grows when we live it every day, like sitting together for the midday meal.",
+        "remember": "Laws help, but our daily habits make equality real."
+      }
+    }
+  ]
+}

@@ -10,10 +10,12 @@ import Check from './screens/Check.jsx';
 import Help from './screens/Help.jsx';
 import Doubt from './screens/Doubt.jsx';
 import Progress from './screens/Progress.jsx';
+import Subject from './screens/Subject.jsx';
+import Review from './screens/Review.jsx';
 import TeacherLogin from './screens/TeacherLogin.jsx';
 import Teacher from './screens/Teacher.jsx';
 
-const SCREENS = { welcome: Welcome, readers: Readers, join: Join, home: Home, reader: Reader, check: Check, help: Help, doubt: Doubt, progress: Progress, 'teacher-login': TeacherLogin, teacher: Teacher };
+const SCREENS = { welcome: Welcome, readers: Readers, join: Join, home: Home, reader: Reader, check: Check, help: Help, doubt: Doubt, progress: Progress, subject: Subject, review: Review, 'teacher-login': TeacherLogin, teacher: Teacher };
 
 function useWeakSignal() {
   const [weak, setWeak] = useState(false);

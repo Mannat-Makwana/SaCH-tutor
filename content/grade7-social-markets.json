@@ -1,0 +1,135 @@
+{
+  "version": "g7ss-markets-v1",
+  "grade": 7,
+  "subject": "Social Science",
+  "suggestions": ["Why are things cheaper at the haat?", "What is a wholesale trader?", "Why does a tomato cost more in the shop?"],
+  "chapter": {
+    "id": "g7-ss-markets",
+    "title": "Markets around us",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "mkt-p1",
+        "topicId": "mkt-t1",
+        "title": "The weekly haat",
+        "paragraphs": [
+          "A weekly haat is a market held on a fixed day of the week in one place. Sellers bring vegetables, grain, cloth, pots and much more.",
+          "Many sellers at a haat do not have shops. They set up their stalls in the morning and pack up in the evening.",
+          "Because they do not pay rent for a shop, things at a haat are often cheaper."
+        ]
+      },
+      {
+        "id": "mkt-p2",
+        "topicId": "mkt-t2",
+        "title": "Shops near home",
+        "paragraphs": [
+          "Some shops, like a kirana shop, are open every day near our homes. They sell daily needs like rice, oil, soap and biscuits.",
+          "Shopkeepers often know their customers well. Some let regular customers buy on credit and pay later.",
+          "In towns there are also big shops and malls. Things there are often costlier and come in packets with brand names."
+        ]
+      },
+      {
+        "id": "mkt-p3",
+        "topicId": "mkt-t3",
+        "title": "A chain of markets",
+        "paragraphs": [
+          "A tomato grown by a farmer passes through many hands before we buy it.",
+          "The farmer sells it to a trader at the mandi. A wholesale trader buys large amounts and sells to many shopkeepers. The shopkeeper, or retailer, sells small amounts to us.",
+          "Each person in the chain adds some money to the price to earn a living. That is why a tomato costs more in the shop than the farmer got for it."
+        ]
+      },
+      {
+        "id": "mkt-p4",
+        "topicId": "mkt-t4",
+        "title": "Markets and fairness",
+        "paragraphs": [
+          "Not everyone in the market earns the same. A small farmer may have to sell the crop quickly, even at a low price, to repay a loan.",
+          "Big traders who can buy and store large amounts can wait and sell when prices go up.",
+          "Buyers should ask for a bill, check the weights and look at the date on packets. A fair market is good for both sellers and buyers."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "mkt-t1",
+      "pageId": "mkt-p1",
+      "title": "Weekly haat",
+      "keySentence": "A weekly haat is a market held on a fixed day of the week in one place.",
+      "checks": [
+        { "id": "mkt-t1c1", "q": "What is a weekly haat?", "options": ["A market on a fixed day each week", "A shop open all night", "A big mall"], "answer": 0 },
+        { "id": "mkt-t1c2", "q": "Why are things at a haat often cheaper?", "options": ["Sellers do not pay rent for a shop", "Things there are old", "The government pays for them"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mkt-t1p1", "q": "Many haat sellers…", "options": ["live in the market", "set up stalls in the morning and pack up in the evening", "never sell vegetables"], "answer": 1 },
+        { "id": "mkt-t1p2", "q": "How often is a weekly haat held?", "options": ["Once a year", "Every hour", "Once a week"], "answer": 2 },
+        { "id": "mkt-t1p3", "q": "Which might you buy at a haat?", "options": ["Vegetables and pots", "A railway ticket", "A passport"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "A weekly haat is held on one fixed day each week. Sellers set up stalls in the morning and leave in the evening. They pay no shop rent, so their prices are often lower.",
+        "analogy": "If the haat in your area is every Tuesday, families plan their shopping for Tuesday. It is like a fair that comes back every week to the same ground.",
+        "remember": "Haat: fixed day each week, no shop rent, often cheaper."
+      }
+    },
+    {
+      "id": "mkt-t2",
+      "pageId": "mkt-p2",
+      "title": "Neighbourhood shops and malls",
+      "keySentence": "Shopkeepers often know their customers well.",
+      "checks": [
+        { "id": "mkt-t2c1", "q": "What does a kirana shop sell?", "options": ["Daily needs like rice, oil and soap", "Tractors", "Gold only"], "answer": 0 },
+        { "id": "mkt-t2c2", "q": "What does buying on credit mean?", "options": ["Paying double", "Buying now and paying later", "Getting things free"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "mkt-t2p1", "q": "Neighbourhood shops are open…", "options": ["once a week", "every day", "once a year"], "answer": 1 },
+        { "id": "mkt-t2p2", "q": "Things in malls are often…", "options": ["costlier, with brand names", "always free", "only vegetables"], "answer": 0 },
+        { "id": "mkt-t2p3", "q": "Why might a shopkeeper give credit?", "options": ["They know the customer well", "They do not like money", "It is the law"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Neighbourhood shops like a kirana shop open every day near our homes. Shopkeepers know their customers, and some let them pay later. Malls in towns sell branded, packed things that often cost more.",
+        "analogy": "The kirana uncle who writes your family's purchases in his notebook and lets you pay at the end of the month knows you well. A big mall will not do that.",
+        "remember": "Kirana: every day, near home, sometimes on credit."
+      }
+    },
+    {
+      "id": "mkt-t3",
+      "pageId": "mkt-p3",
+      "title": "Wholesale and retail",
+      "keySentence": "The shopkeeper, or retailer, sells small amounts to us.",
+      "checks": [
+        { "id": "mkt-t3c1", "q": "Who buys large amounts and sells to many shopkeepers?", "options": ["A retailer", "A wholesale trader", "A customer"], "answer": 1 },
+        { "id": "mkt-t3c2", "q": "Why does a tomato cost more in the shop than the farmer got?", "options": ["Each person in the chain adds some money", "Tomatoes grow bigger in shops", "The farmer is paid extra"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mkt-t3p1", "q": "A retailer sells…", "options": ["huge amounts to traders", "small amounts to us", "only to farmers"], "answer": 1 },
+        { "id": "mkt-t3p2", "q": "Where does a farmer often sell crops to a trader?", "options": ["At the mandi", "At the post office", "At school"], "answer": 0 },
+        { "id": "mkt-t3p3", "q": "Put in order: farmer, retailer, wholesale trader.", "options": ["Retailer, farmer, wholesale trader", "Wholesale trader, retailer, farmer", "Farmer, wholesale trader, retailer"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Food passes through a chain: farmer, then trader at the mandi, then wholesale trader, then retailer, then us. Each person adds some money to earn a living. So the price goes up along the chain.",
+        "analogy": "Think of a bucket of water passed along a line of people from the well to the house. Each person in the chain does some work, and each asks for a small share for it.",
+        "remember": "Farmer, mandi, wholesaler, retailer, us. The price grows along the way."
+      }
+    },
+    {
+      "id": "mkt-t4",
+      "pageId": "mkt-p4",
+      "title": "Fairness in markets",
+      "keySentence": "A fair market is good for both sellers and buyers.",
+      "checks": [
+        { "id": "mkt-t4c1", "q": "Why might a small farmer sell crops at a low price?", "options": ["To repay a loan quickly", "Because the crop is bad", "Because they want to lose money"], "answer": 0 },
+        { "id": "mkt-t4c2", "q": "Which helps a buyer get a fair deal?", "options": ["Asking for a bill and checking weights", "Never looking at the date", "Paying without counting"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "mkt-t4p1", "q": "Who can wait and sell when prices go up?", "options": ["Big traders who can store goods", "Every small farmer", "Children"], "answer": 0 },
+        { "id": "mkt-t4p2", "q": "What should you look at on a packet?", "options": ["Only the colour", "The date", "Nothing"], "answer": 1 },
+        { "id": "mkt-t4p3", "q": "A fair market is good for…", "options": ["only sellers", "only buyers", "both sellers and buyers"], "answer": 2 }
+      ],
+      "fallback": {
+        "explanation": "Not everyone gains equally in markets. Small farmers may have to sell quickly at low prices. Big traders can store goods and wait. Buyers should ask for bills, check weights and see dates.",
+        "analogy": "If the taraazu at a stall is not correct, the buyer gets less than they paid for. Checking the weight is like making sure a game is played by fair rules.",
+        "remember": "Ask for a bill, check weights, read dates. Fair is good for all."
+      }
+    }
+  ]
+}

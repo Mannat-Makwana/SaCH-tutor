@@ -1,0 +1,20 @@
+{
+  "grade": 7,
+  "subjects": [
+    {
+      "id": "science",
+      "name": "Science",
+      "chapters": ["grade7-science.json", "grade7-science-digestion.json", "grade7-science-heat.json", "grade7-science-acids.json", "grade7-science-water.json"]
+    },
+    {
+      "id": "maths",
+      "name": "Maths",
+      "chapters": ["grade7-maths-integers.json", "grade7-maths-fractions.json", "grade7-maths-equations.json", "grade7-maths-area.json", "grade7-maths-ratio.json"]
+    },
+    {
+      "id": "social",
+      "name": "Social Science",
+      "chapters": ["grade7-social-monsoon.json", "grade7-social-panchayat.json", "grade7-social-markets.json", "grade7-social-rivers.json", "grade7-social-equality.json"]
+    }
+  ]
+}

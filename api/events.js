@@ -1,10 +1,12 @@
 import { route, requireRole, fail } from './_lib/http.js';
 import { db, must } from './_lib/db.js';
-import { content } from './_lib/content.js';
+import { catalog } from './_lib/content.js';
 
 const TYPES = new Set(['page_time', 'check_offered', 'check_accepted', 'check_declined', 'check_answer', 'help_shown', 'practice_answer', 'doubt_asked', 'doubt_reported']);
-const PAGE_IDS = new Set(content.chapter.pages.map((p) => p.id));
-const TOPIC_IDS = new Set(content.topics.map((t) => t.id));
+// Which chapter an event belongs to: from its page or topic, else what the phone says.
+function chapterOf(e) {
+  return catalog.findPage(e.page_id)?.chapter.id || catalog.findTopic(e.topic_id)?.chapter.id || catalog.getChapter(e.chapter_id)?.id || catalog.defaultChapterId;
+}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function clean(e, t) {
@@ -17,9 +19,9 @@ function clean(e, t) {
     client_event_id: e.client_event_id,
     student_id: t.sid,
     class_id: t.cid,
-    chapter_id: content.chapter.id,
-    page_id: PAGE_IDS.has(e.page_id) ? e.page_id : null,
-    topic_id: TOPIC_IDS.has(e.topic_id) ? e.topic_id : null,
+    chapter_id: chapterOf(e),
+    page_id: catalog.findPage(e.page_id) ? e.page_id : null,
+    topic_id: catalog.findTopic(e.topic_id) ? e.topic_id : null,
     type: e.type,
     payload,
     client_ts: new Date(Math.min(ts, Date.now())).toISOString()

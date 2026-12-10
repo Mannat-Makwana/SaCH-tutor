@@ -1,0 +1,136 @@
+{
+  "version": "g7sci-water-v1",
+  "grade": 7,
+  "subject": "Science",
+  "suggestions": ["What is the water cycle?", "Why do wells dry up?", "What is drip irrigation?"],
+  "chapter": {
+    "id": "g7-sci-water",
+    "title": "Water: a precious resource",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "wat-p1",
+        "topicId": "wat-t1",
+        "title": "Water goes round and round",
+        "paragraphs": [
+          "The water we use keeps moving in a big circle called the water cycle.",
+          "The sun heats water in ponds, rivers and seas. The water turns into vapour and rises into the air. This is called evaporation.",
+          "High up, the vapour cools and forms tiny drops that make clouds. This is called condensation. When the drops become heavy, they fall as rain.",
+          "Rainwater fills rivers and ponds and soaks into the ground. Then the cycle starts again."
+        ]
+      },
+      {
+        "id": "wat-p2",
+        "topicId": "wat-t2",
+        "title": "Water under the ground",
+        "paragraphs": [
+          "Some rainwater soaks deep into the soil and fills the spaces between rocks. This is called groundwater.",
+          "The top level of groundwater is called the water table. Wells and handpumps take water from below the water table.",
+          "If we pull out more water than the rain puts back, the water table goes down. Then wells dry up, and handpumps must be dug deeper."
+        ]
+      },
+      {
+        "id": "wat-p3",
+        "topicId": "wat-t3",
+        "title": "Fresh water is scarce",
+        "paragraphs": [
+          "Most of the water on Earth is salty sea water. Only about 3 out of every 100 litres is fresh water, and much of that is frozen as ice.",
+          "So the water we can drink is very little, and many people share it.",
+          "Villages and towns are growing, and farms need more water. In many places, women and children walk long distances every day to fetch water."
+        ]
+      },
+      {
+        "id": "wat-p4",
+        "topicId": "wat-t4",
+        "title": "Saving every drop",
+        "paragraphs": [
+          "Rainwater harvesting means collecting rainwater instead of letting it run away. Water from rooftops can be led into a tank, or into a pit that fills the ground.",
+          "Drip irrigation gives water drop by drop to the roots of plants through thin pipes. It uses much less water than flooding a field.",
+          "At home, we can close taps, fix leaks and use the water from washing vegetables to water plants."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "wat-t1",
+      "pageId": "wat-p1",
+      "title": "The water cycle",
+      "keySentence": "The water we use keeps moving in a big circle called the water cycle.",
+      "checks": [
+        { "id": "wat-t1c1", "q": "Water turning into vapour when the sun heats it is called…", "options": ["condensation", "evaporation", "freezing"], "answer": 1 },
+        { "id": "wat-t1c2", "q": "How are clouds formed?", "options": ["Vapour cools into tiny drops high up", "Smoke from chulhas rises", "Dust blows into the sky"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "wat-t1p1", "q": "Vapour cooling into drops is called…", "options": ["evaporation", "absorption", "condensation"], "answer": 2 },
+        { "id": "wat-t1p2", "q": "Why does rain fall?", "options": ["The drops in clouds become heavy", "The wind is cold", "The sun goes away"], "answer": 0 },
+        { "id": "wat-t1p3", "q": "What heats water so it evaporates?", "options": ["The moon", "The sun", "The soil"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "The sun heats water and it rises as vapour. That is evaporation. High up, it cools into drops that make clouds. That is condensation. Heavy drops fall as rain, and the cycle goes on.",
+        "analogy": "When Amma cooks rice with a lid on, steam rises and then drops of water form under the lid and fall back. That is a tiny water cycle in a pot.",
+        "remember": "Evaporation goes up, condensation makes clouds, rain comes down."
+      }
+    },
+    {
+      "id": "wat-t2",
+      "pageId": "wat-p2",
+      "title": "Groundwater and the water table",
+      "keySentence": "The top level of groundwater is called the water table.",
+      "checks": [
+        { "id": "wat-t2c1", "q": "What is the water table?", "options": ["A table for keeping water pots", "The top level of groundwater", "The bottom of a river"], "answer": 1 },
+        { "id": "wat-t2c2", "q": "Why do wells dry up?", "options": ["We pull out more water than the rain puts back", "There is too much rain", "Fish drink the water"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "wat-t2p1", "q": "Rainwater that soaks deep into the ground is called…", "options": ["groundwater", "sea water", "vapour"], "answer": 0 },
+        { "id": "wat-t2p2", "q": "Where do handpumps take water from?", "options": ["From clouds", "From below the water table", "From the sea"], "answer": 1 },
+        { "id": "wat-t2p3", "q": "When the water table goes down, handpumps must be…", "options": ["painted", "dug deeper", "made smaller"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Rainwater soaks into the ground and fills spaces between rocks. This is groundwater. Its top level is the water table. Wells reach below it. If we take out too much, the water table drops and wells dry up.",
+        "analogy": "Think of a matka that someone keeps filling from the top. If we take out water faster than it is filled, the level drops. Groundwater is like that matka, and rain fills it.",
+        "remember": "Water table: top of groundwater. Take less than rain puts back."
+      }
+    },
+    {
+      "id": "wat-t3",
+      "pageId": "wat-p3",
+      "title": "Scarcity of fresh water",
+      "keySentence": "Most of the water on Earth is salty sea water.",
+      "checks": [
+        { "id": "wat-t3c1", "q": "Most of the water on Earth is…", "options": ["fresh water in rivers", "salty sea water", "rainwater in tanks"], "answer": 1 },
+        { "id": "wat-t3c2", "q": "About how much of Earth's water is fresh water?", "options": ["About 3 out of every 100 litres", "About half", "All of it"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "wat-t3p1", "q": "Much of the fresh water on Earth is…", "options": ["in bottles", "frozen as ice", "in the sea"], "answer": 1 },
+        { "id": "wat-t3p2", "q": "Why is the water we can drink so precious?", "options": ["There is very little, and many people share it", "It is always dirty", "It is far away in space"], "answer": 0 },
+        { "id": "wat-t3p3", "q": "Why do farms and towns need more water now?", "options": ["They are growing", "It rains every day", "People drink less"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "Most water on Earth is salty sea water. Only about 3 out of 100 litres is fresh, and a lot of that is ice. So drinking water is very little, and many people share it.",
+        "analogy": "Imagine 100 pots of water, but 97 are salty and cannot be drunk. Of the 3 good pots, most are frozen. The whole village must share what is left.",
+        "remember": "Only a little of Earth's water is fresh. Every drop counts."
+      }
+    },
+    {
+      "id": "wat-t4",
+      "pageId": "wat-p4",
+      "title": "Saving water",
+      "keySentence": "Drip irrigation gives water drop by drop to the roots of plants through thin pipes.",
+      "checks": [
+        { "id": "wat-t4c1", "q": "What is rainwater harvesting?", "options": ["Collecting rainwater instead of letting it run away", "Harvesting crops in the rain", "Throwing away rainwater"], "answer": 0 },
+        { "id": "wat-t4c2", "q": "Why is drip irrigation good?", "options": ["It floods the field", "It uses much less water", "It needs no pipes"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "wat-t4p1", "q": "Drip irrigation gives water to…", "options": ["the leaves only", "the roots, drop by drop", "the road"], "answer": 1 },
+        { "id": "wat-t4p2", "q": "Where can rooftop rainwater be led?", "options": ["Into a tank or a pit", "Onto the road", "Into the chulha"], "answer": 0 },
+        { "id": "wat-t4p3", "q": "Which of these saves water at home?", "options": ["Leaving taps open", "Using vegetable-washing water for plants", "Washing the floor three times"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "We can save water in many ways. Rainwater harvesting collects rain from roofs into tanks or pits. Drip irrigation gives water drop by drop to roots. At home, close taps and reuse water.",
+        "analogy": "Giving a thirsty person water with a cup is better than pouring a bucket over their head. Drip irrigation gives plants water only where they need it, at the roots.",
+        "remember": "Catch the rain, drip to the roots, close the tap."
+      }
+    }
+  ]
+}

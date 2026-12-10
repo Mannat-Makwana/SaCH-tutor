@@ -1,18 +1,20 @@
 import { useEffect } from 'react';
-import { Avatar, StitchPath, TopBar } from '../components/ui.jsx';
-import { content, pages } from '../lib/content.js';
+import { Avatar, TopBar } from '../components/ui.jsx';
+import { chapterStats, subjects } from '../lib/content.js';
 import { getProgress } from '../lib/store.js';
 
 const LABEL = { got: ['Got it', 'leaf'], practising: ['Still practising', 'haldi'] };
 
-export default function Progress({ profile, params, go }) {
+export default function Progress({ profile, go }) {
   useEffect(() => {
     if (!profile) go('readers', {}, { replace: true });
   }, [profile, go]);
   if (!profile) return null;
   const p = getProgress(profile.studentId);
-  const read = pages.map((pg) => Boolean(p.pagesRead[pg.id]));
-  const readCount = read.filter(Boolean).length;
+  const all = subjects.flatMap((s) => s.chapters);
+  const finished = all.filter((c) => chapterStats(c, p).finished).length;
+  const got = Object.values(p.topics).filter((v) => v === 'got').length;
+  const begun = subjects.map((s) => ({ ...s, chapters: s.chapters.filter((c) => chapterStats(c, p).readCount > 0) })).filter((s) => s.chapters.length);
 
   return (
     <>
@@ -20,28 +22,48 @@ export default function Progress({ profile, params, go }) {
       <main className="screen">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Avatar id={profile.avatar} size={52} />
-          <h1>{params.finished ? `You finished the chapter, ${profile.firstName}!` : `${profile.firstName}'s reading`}</h1>
+          <h1>{profile.firstName}'s reading</h1>
         </div>
-        <section className="card">
-          <h2 style={{ fontSize: 19 }}>{content.chapter.title}</h2>
-          <StitchPath total={pages.length} current={-1} done={read} />
-          <p className="small muted">{readCount} of {pages.length} pages read</p>
-        </section>
-        <section className="card" aria-label="Topics">
-          <h2 style={{ fontSize: 19 }}>Topics</h2>
-          {content.topics.map((t) => {
-            const [label, tone] = LABEL[p.topics[t.id]] || ['Not tried yet', 'soft'];
-            return (
-              <div key={t.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingTop: 8, borderTop: '1px solid var(--soft)' }}>
-                <span>{t.title}</span>
-                <span className={`chip ${tone}`}>{label}</span>
-              </div>
-            );
-          })}
-        </section>
         <div className="stats">
-          <div className="stat"><b>{Object.values(p.topics).filter((v) => v === 'got').length}</b><span className="small">topics you got</span></div>
+          <div className="stat"><b>{finished}</b><span className="small">chapters finished</span></div>
+          <div className="stat"><b>{got}</b><span className="small">topics you got</span></div>
+        </div>
+        {begun.length === 0 && (
+          <section className="panel">
+            <h2 style={{ fontSize: 19 }}>Nothing yet</h2>
+            <p style={{ fontSize: 15 }}>Open any chapter. Your reading will show here.</p>
+          </section>
+        )}
+        {begun.map((s) => (
+          <section key={s.id} className="stack" style={{ gap: 10 }} aria-label={s.name}>
+            <h2 style={{ fontSize: 19 }}>{s.name}</h2>
+            {s.chapters.map((c) => {
+              const st = chapterStats(c, p);
+              const review = p.reviews?.[c.id];
+              return (
+                <section key={c.id} className="card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'baseline' }}>
+                    <h3 style={{ fontSize: 17 }}>{c.chapter.title}</h3>
+                    <span className="small muted" style={{ whiteSpace: 'nowrap' }}>{st.readCount} of {st.total} pages</span>
+                  </div>
+                  {review && <span className="small muted">Chapter review: {review.score} of {review.total}</span>}
+                  {c.topics.map((t) => {
+                    const [label, tone] = LABEL[p.topics[t.id]] || ['Not tried yet', 'soft'];
+                    return (
+                      <div key={t.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingTop: 8, borderTop: '1px solid var(--soft)' }}>
+                        <span>{t.title}</span>
+                        <span className={`chip ${tone}`}>{label}</span>
+                      </div>
+                    );
+                  })}
+                </section>
+              );
+            })}
+          </section>
+        ))}
+        <div className="stats">
           <div className="stat"><b>{p.doubts || 0}</b><span className="small">doubts asked</span></div>
+          <div className="stat"><b>{all.length}</b><span className="small">chapters to explore</span></div>
         </div>
         <button type="button" className="btn primary" onClick={() => go('home', {}, { replace: true })}>Back to home</button>
       </main>
