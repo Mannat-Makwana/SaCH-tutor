@@ -1,0 +1,140 @@
+{
+  "version": "g7sci-plants-v1",
+  "grade": 7,
+  "subject": "Science",
+  "chapter": {
+    "id": "g7-sci-plants-food",
+    "title": "How plants make their food",
+    "note": "Original sample text written for SaCh in the style of the Grade 7 syllabus. Not copied from any textbook.",
+    "pages": [
+      {
+        "id": "p1",
+        "topicId": "t1",
+        "title": "Every living thing needs food",
+        "paragraphs": [
+          "Every living thing needs food. Food gives us energy to work, play and grow. It also helps the body repair itself when we get hurt.",
+          "Plants do not go to the market for food. They make their own food. Living things that make their own food are called autotrophs.",
+          "Animals and people cannot make their own food. We eat plants, or we eat animals that ate plants. Living things that depend on others for food are called heterotrophs.",
+          "So a farmer who grows his own grain is a little like a plant. A family that buys grain at the weekly haat is a little like an animal."
+        ]
+      },
+      {
+        "id": "p2",
+        "topicId": "t2",
+        "title": "The leaf is the plant's kitchen",
+        "paragraphs": [
+          "Plants make their own food, and they make it in their leaves. That is why we call the leaf the kitchen of the plant.",
+          "A leaf is green because of chlorophyll. Chlorophyll catches sunlight, the way a chulha holds the fire that cooks.",
+          "Under the leaf are tiny holes called stomata. Air moves in and out through them, like the windows of a kitchen.",
+          "Water comes up from the soil. The roots take in water, and thin tubes carry it up the stem to the leaves."
+        ]
+      },
+      {
+        "id": "p3",
+        "topicId": "t3",
+        "title": "Photosynthesis: cooking with sunlight",
+        "paragraphs": [
+          "The leaf now has everything it needs. It has water from the roots, carbon dioxide from the air, and sunlight caught by chlorophyll.",
+          "Using the energy of sunlight, the leaf joins water and carbon dioxide to make food. The food is a kind of sugar called glucose. This process is called photosynthesis.",
+          "While making food, the leaf gives out oxygen through the stomata. The oxygen we breathe comes from plants.",
+          "The plant stores extra food as starch. If you put a drop of iodine on a leaf that was kept in sunlight, it turns blue-black. That colour shows that starch is present.",
+          "Photosynthesis needs sunlight, so plants make food in the day and not at night."
+        ]
+      },
+      {
+        "id": "p4",
+        "topicId": "t4",
+        "title": "Other ways plants get food",
+        "paragraphs": [
+          "Some plants cannot make enough food on their own, so they get it in other ways.",
+          "Amarbel is a yellow, thread-like plant with no green leaves. It wraps around another plant and takes food from it. A plant that lives on another plant and takes its food is called a parasite. The plant it takes food from is called the host.",
+          "The pitcher plant is green and makes its own food. But its leaf is shaped like a jug. Insects fall in and the plant digests them. Plants that eat insects are called insectivorous plants.",
+          "Mushrooms are fungi. They grow on rotting wood, old bread or dead leaves, and take food from dead and decaying things. Such living things are called saprotrophs.",
+          "Sometimes two living things help each other. In a lichen, a fungus gives shelter and water, and an alga makes food for both. Living together and helping each other is called symbiosis."
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "id": "t1",
+      "pageId": "p1",
+      "title": "Why living things need food",
+      "keySentence": "Living things that make their own food are called autotrophs.",
+      "checks": [
+        { "id": "t1c1", "q": "Why do living things need food?", "options": ["Only to look healthy", "For energy to work, play and grow", "To stay cool in summer"], "answer": 1 },
+        { "id": "t1c2", "q": "A living thing that makes its own food is called…", "options": ["an autotroph", "a heterotroph", "a parasite"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "t1p1", "q": "Which of these is an autotroph?", "options": ["A cow", "A mango tree", "A child"], "answer": 1 },
+        { "id": "t1p2", "q": "A goat eats grass. The goat is…", "options": ["an autotroph", "a heterotroph", "a plant"], "answer": 1 },
+        { "id": "t1p3", "q": "Where does a plant get its food?", "options": ["It makes its own food", "From the market", "From animals"], "answer": 0 }
+      ],
+      "fallback": {
+        "explanation": "All living things need food for energy. Plants make their own food, so they are called autotrophs. Animals and people eat plants or other animals, so they are called heterotrophs.",
+        "analogy": "A farmer grows his own grain at home. That is like a plant. A family that buys grain at the haat is like an animal. Both need food, but they get it in different ways.",
+        "remember": "Makes own food: autotroph. Depends on others: heterotroph."
+      }
+    },
+    {
+      "id": "t2",
+      "pageId": "p2",
+      "title": "Chlorophyll and stomata",
+      "keySentence": "Chlorophyll catches sunlight, the way a chulha holds the fire that cooks.",
+      "checks": [
+        { "id": "t2c1", "q": "What gives a leaf its green colour?", "options": ["Stomata", "Chlorophyll", "Water"], "answer": 1 },
+        { "id": "t2c2", "q": "What are stomata?", "options": ["Tiny holes in the leaf for air", "Roots under the soil", "Green colour of the leaf"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "t2p1", "q": "Which part of the plant is its kitchen?", "options": ["The root", "The leaf", "The flower"], "answer": 1 },
+        { "id": "t2p2", "q": "What does chlorophyll catch?", "options": ["Rain", "Sunlight", "Insects"], "answer": 1 },
+        { "id": "t2p3", "q": "How does water reach the leaves?", "options": ["Through the stomata", "Roots take it in and tubes carry it up the stem", "It falls on the leaves as rain only"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Chlorophyll is the green part of a leaf. It catches sunlight. Stomata are tiny holes under the leaf. Air goes in and out through them. The roots send water up to the leaf.",
+        "analogy": "Think of a kitchen. The chulha holds the fire, like chlorophyll holds sunlight. The windows let air in and out, like stomata. Water is carried in from the well, like roots bring water up.",
+        "remember": "Chlorophyll catches sunlight. Stomata let air in and out."
+      }
+    },
+    {
+      "id": "t3",
+      "pageId": "p3",
+      "title": "Photosynthesis",
+      "keySentence": "This process is called photosynthesis.",
+      "checks": [
+        { "id": "t3c1", "q": "Which three things does a leaf need to make food?", "options": ["Water, carbon dioxide and sunlight", "Soil, oxygen and moonlight", "Starch, iodine and air"], "answer": 0 },
+        { "id": "t3c2", "q": "What gas does the leaf give out while making food?", "options": ["Carbon dioxide", "Oxygen", "Smoke"], "answer": 1 }
+      ],
+      "practice": [
+        { "id": "t3p1", "q": "The food made by the leaf is a sugar called…", "options": ["glucose", "starch", "iodine"], "answer": 0 },
+        { "id": "t3p2", "q": "Iodine turns a leaf blue-black. This shows that the leaf has…", "options": ["water", "starch", "oxygen"], "answer": 1 },
+        { "id": "t3p3", "q": "Why don't plants make food at night?", "options": ["They are sleeping", "There is no sunlight", "There is no water at night"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "A leaf takes water from the roots and carbon dioxide from the air. Chlorophyll catches sunlight. With that energy, the leaf joins water and carbon dioxide to make glucose. It gives out oxygen. This is photosynthesis.",
+        "analogy": "Making roti needs atta, water and fire. Without fire, atta and water stay atta and water. A leaf needs water, carbon dioxide and sunlight. Sunlight is the fire that turns them into food.",
+        "remember": "Water + carbon dioxide + sunlight = food (glucose) + oxygen."
+      }
+    },
+    {
+      "id": "t4",
+      "pageId": "p4",
+      "title": "Other ways plants get food",
+      "keySentence": "A plant that lives on another plant and takes its food is called a parasite.",
+      "checks": [
+        { "id": "t4c1", "q": "Amarbel takes food from another plant. Amarbel is a…", "options": ["host", "parasite", "saprotroph"], "answer": 1 },
+        { "id": "t4c2", "q": "Mushrooms take food from dead and rotting things. They are called…", "options": ["saprotrophs", "autotrophs", "insectivorous plants"], "answer": 0 }
+      ],
+      "practice": [
+        { "id": "t4p1", "q": "Which plant catches and digests insects?", "options": ["Amarbel", "Pitcher plant", "Mushroom"], "answer": 1 },
+        { "id": "t4p2", "q": "In a lichen, which partner makes the food?", "options": ["The alga", "The fungus", "The host"], "answer": 0 },
+        { "id": "t4p3", "q": "Two living things living together and helping each other is called…", "options": ["photosynthesis", "symbiosis", "a parasite"], "answer": 1 }
+      ],
+      "fallback": {
+        "explanation": "Amarbel has no green leaves, so it takes food from a host plant. It is a parasite. The pitcher plant makes food but also digests insects. Mushrooms take food from dead things, so they are saprotrophs. In a lichen, a fungus and an alga help each other. That is symbiosis.",
+        "analogy": "A guest who only eats from the host's kitchen is like amarbel. Two neighbours who share, one with water and one with food, are like the fungus and alga in a lichen.",
+        "remember": "Parasite takes. Saprotroph cleans up the dead. Symbiosis shares."
+      }
+    }
+  ]
+}

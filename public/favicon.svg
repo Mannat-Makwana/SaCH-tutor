@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#27358C"/>
+  <path d="M40 150 C 150 90, 230 230, 340 170 S 520 140, 480 290 C 450 400, 300 360, 240 430" fill="none" stroke="#E8A317" stroke-width="16" stroke-linecap="round" stroke-dasharray="40 26"/>
+  <circle cx="340" cy="170" r="26" fill="#E8A317"/>
+  <text x="256" y="330" text-anchor="middle" font-family="Arial Rounded MT Bold, Helvetica, Arial, sans-serif" font-weight="700" font-size="150" fill="#FFFFFF">SaCh</text>
+</svg>
