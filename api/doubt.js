@@ -49,7 +49,7 @@ export default route(['POST'], async ({ req, body }) => {
 
   await checkRate(t.sid, 'doubt');
 
-  const { json } = await askJson(doubtPrompt({ chapterText: chapterText(), question }), { maxTokens: 600 });
+  const { json } = await askJson(doubtPrompt({ chapterText: chapterText(), question }), { maxTokens: 1400 });
   const ok = validateDoubt(json, content.chapter.pages.length);
   if (!ok) return { doubtId, question, ...fallbackAnswer(question) };
 

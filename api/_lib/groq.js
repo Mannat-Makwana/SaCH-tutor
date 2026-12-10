@@ -2,10 +2,10 @@ import { parseJsonLoose } from './validate.js';
 
 const ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
 
-export const model = () => process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+export const model = () => process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 // Returns parsed JSON or null. Never throws: callers fall back to pre-written content.
-export async function askJson(prompt, { timeoutMs = 7000, maxTokens = 500 } = {}) {
+export async function askJson(prompt, { timeoutMs = 7000, maxTokens = 1200 } = {}) {
   const key = process.env.GROQ_API_KEY;
   if (!key) return { json: null, reason: 'no_key' };
   const ctrl = new AbortController();
@@ -19,6 +19,7 @@ export async function askJson(prompt, { timeoutMs = 7000, maxTokens = 500 } = {}
         model: model(),
         temperature: 0.3,
         max_tokens: maxTokens,
+        ...(model().startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: 'You reply with a single JSON object and nothing else.' },
