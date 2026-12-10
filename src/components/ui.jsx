@@ -1,4 +1,5 @@
 // Shared UI pieces: icons, avatars, the stitch path, top bar, bottom sheet.
+import { useEffect } from 'react';
 
 const ICONS = {
   back: <path d="M15 18l-6-6 6-6" />,
@@ -108,10 +109,16 @@ export function TopBar({ title, onBack, right }) {
   );
 }
 
-export function Sheet({ label, children }) {
+export function Sheet({ label, onClose, children }) {
+  useEffect(() => {
+    if (!onClose) return undefined;
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
   return (
     <>
-      <div className="scrim" />
+      <div className="scrim" onClick={onClose} aria-hidden="true" />
       <div className="sheet" role="dialog" aria-modal="true" aria-label={label}>
         <div className="handle" />
         {children}

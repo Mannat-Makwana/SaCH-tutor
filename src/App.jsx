@@ -42,7 +42,7 @@ export default function App() {
   const weak = useWeakSignal();
 
   useEffect(() => {
-    if (!history.state) history.replaceState({ view, profile }, '');
+    if (!history.state) history.replaceState({ view, profile, trail: [] }, '');
     const onPop = (e) => {
       if (e.state?.view) {
         setView(e.state.view);
@@ -58,13 +58,26 @@ export default function App() {
     (name, params = {}, opts = {}) => {
       const next = { name, params };
       const p = opts.profile !== undefined ? opts.profile : profile;
-      if (opts.replace) history.replaceState({ view: next, profile: p }, '');
-      else history.pushState({ view: next, profile: p }, '');
+      const trail = history.state?.trail || [];
+      // Going to a screen that is already behind us: step back to it instead of
+      // adding a copy, so the back button never loops (e.g. Home <-> Readers).
+      const key = JSON.stringify(next);
+      const sameReader = (t) => opts.profile === undefined || (t.profile?.studentId || null) === (opts.profile?.studentId || null);
+      let at = -1;
+      for (let i = trail.length - 1; i >= 0 && at < 0; i--) {
+        if (JSON.stringify(trail[i].view) === key && sameReader(trail[i])) at = i;
+      }
+      if (at >= 0) {
+        history.go(at - trail.length);
+        return;
+      }
+      if (opts.replace) history.replaceState({ view: next, profile: p, trail }, '');
+      else history.pushState({ view: next, profile: p, trail: [...trail, { view, profile }] }, '');
       setView(next);
       setProfile(p);
       window.scrollTo(0, 0);
     },
-    [profile]
+    [profile, view]
   );
   const back = useCallback(() => history.back(), []);
 

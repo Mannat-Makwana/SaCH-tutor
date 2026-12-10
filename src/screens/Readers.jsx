@@ -41,6 +41,7 @@ export default function Readers({ go, back }) {
         <section className="panel" style={{ marginTop: 'auto' }}>
           <h2 style={{ fontSize: 19 }}>What SaCh saves about you</h2>
           <p style={{ fontSize: 15 }}>Your first name, roll number, class code, chosen picture and optional PIN.</p>
+          <p style={{ fontSize: 15 }}>How long you spend on each page, your answers to the questions and the doubts you ask.</p>
           <p style={{ fontSize: 15 }}>Only your class teacher sees your progress.</p>
         </section>
       </main>

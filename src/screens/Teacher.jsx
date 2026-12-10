@@ -60,7 +60,7 @@ export default function Teacher({ go }) {
           <button type="button" className="iconbtn" style={{ color: '#fff' }} aria-label="Refresh" onClick={load} disabled={loading}><Icon name="refresh" /></button>
         </div>
         <h1>Class {data?.class ? `${data.class.grade}${data.class.section}` : code}</h1>
-        <span className="sub">{data ? `${data.readers} readers in the last 14 days, code ${code}` : 'Loading…'}</span>
+        <span className="sub">{data ? `${data.readers} readers${data.class?.isDemo ? '' : ' in the last 14 days'}, code ${code}` : 'Loading…'}</span>
         {session.classes.length > 1 && (
           <div className="tabs" role="group" aria-label="Choose class" style={{ marginTop: 8 }}>
             {session.classes.map((c) => (

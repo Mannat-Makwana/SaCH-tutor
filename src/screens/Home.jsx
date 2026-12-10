@@ -34,7 +34,7 @@ export default function Home({ profile, setProfile, go }) {
 
   return (
     <>
-      <TopBar title={`Class ${profile.class?.grade}${profile.class?.section}`} onBack={() => go('readers')} right={<button type="button" className="iconbtn" aria-label="My progress" onClick={() => go('progress')}><Icon name="chart" /></button>} />
+      <TopBar title={`Class ${profile.class?.grade}${profile.class?.section}`} onBack={() => go('readers', {}, { replace: true })} right={<button type="button" className="iconbtn" aria-label="My progress" onClick={() => go('progress')}><Icon name="chart" /></button>} />
       <main className="screen">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Avatar id={profile.avatar} size={52} />

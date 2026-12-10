@@ -72,7 +72,7 @@ p { margin: 0; }
 .hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wordmark { position: absolute; left: 24px; bottom: 28px; display: flex; flex-direction: column; }
 .wordmark b { font-family: var(--display); font-weight: 700; font-size: 72px; line-height: 1; color: var(--white); letter-spacing: -0.02em; }
-.wordmark span { color: #DDE2F7; font-size: 18px; }
+.wordmark span { color: #DDE2F7; font-size: 18px; font-family: var(--text); font-weight: 400; letter-spacing: 0; }
 
 /* Forms */
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -128,6 +128,7 @@ p { margin: 0; }
 .composer { display: flex; gap: 8px; }
 .composer .input { flex: 1; }
 .send { width: 52px; height: 52px; border-radius: 14px; border: 0; background: var(--neel); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+.send:disabled { opacity: 0.4; cursor: default; }
 
 /* Banner */
 .banner { display: flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--haldi-tint); font-size: 14px; }
@@ -164,4 +165,8 @@ p { margin: 0; }
 @media (min-width: 560px) {
   body { background: #E9ECF6; }
   .app { box-shadow: 0 0 0 1px var(--line); }
+}
+/* Phone held sideways: sticky bars would leave almost no room for the text. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .topbar, .bottombar { position: static; }
 }

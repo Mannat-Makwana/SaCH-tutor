@@ -150,7 +150,7 @@ export default function Reader({ profile, params, go }) {
       </footer>
 
       {sheet && (
-        <Sheet label="Quick check">
+        <Sheet label="Quick check" onClose={decline}>
           <Stitch />
           <h2 style={{ fontSize: 26, fontWeight: 700 }}>Taking your time? That's good.</h2>
           <p style={{ fontSize: 18 }}>Chottu has 2 quick questions about this page. Want to try them?</p>

@@ -28,10 +28,10 @@ export default function Welcome({ go }) {
           <circle cx="140" cy="300" r="9" fill="#E8A317" />
           <circle cx="250" cy="110" r="18" fill="none" stroke="#E8A317" strokeOpacity="0.35" strokeWidth="2" />
         </svg>
-        <div className="wordmark">
+        <h1 className="wordmark" style={{ fontSize: 'inherit', fontWeight: 'inherit' }}>
           <b>SaCh</b>
           <span>Samjho-Chottu</span>
-        </div>
+        </h1>
       </div>
       <main className="screen" style={{ justifyContent: 'space-between' }}>
         <p style={{ fontSize: 19, lineHeight: 1.5, maxWidth: 320 }}>Read your chapter at your own pace. If a page feels hard, Chottu helps.</p>
