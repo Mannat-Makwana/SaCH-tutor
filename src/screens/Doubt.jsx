@@ -24,7 +24,7 @@ export default function Doubt({ profile, params, go, back }) {
 
   const ask = async (question) => {
     const qText = question.trim();
-    if (qText.length < 3 || busy) return;
+    if (qText.length < 2 || busy) return;
     setText('');
     setBusy(true);
     const idx = items.length;
@@ -36,7 +36,7 @@ export default function Doubt({ profile, params, go, back }) {
         type: 'doubt_asked',
         chapter_id: chapter.id,
         page_id: a.page ? pages[a.page - 1]?.id : page?.id,
-        payload: { doubt_id: a.doubtId, question: a.question, answer_summary: a.answer || a.steps[a.steps.length - 1], in_chapter: a.inChapter, source: a.source }
+        payload: { doubt_id: a.doubtId, question: a.question, answer_summary: a.answer || a.steps[a.steps.length - 1], in_chapter: a.inChapter, kind: a.kind, source: a.source }
       });
       updateProgress(profile.studentId, (p) => ({ ...p, doubts: (p.doubts || 0) + 1 }));
     } catch (e) {
@@ -59,7 +59,7 @@ export default function Doubt({ profile, params, go, back }) {
         {items.length === 0 && (
           <section className="panel">
             <h2 style={{ fontSize: 19 }}>Stuck on something?</h2>
-            <p style={{ fontSize: 15 }}>Ask Chottu anything about "{page ? page.title : chapter.chapter.title}". Answers come only from your chapter.</p>
+            <p style={{ fontSize: 15 }}>Ask Chottu anything about "{page ? page.title : chapter.chapter.title}". Chottu answers from your chapters, and tells you when something isn't in your book.</p>
             <div className="chips" style={{ marginTop: 4 }}>
               {suggestions.map((s) => (
                 <button key={s} type="button" className="btn pill" onClick={() => ask(s)}>{s}</button>
@@ -79,13 +79,19 @@ export default function Doubt({ profile, params, go, back }) {
             {it.error && <p className="error" role="alert">{it.error}</p>}
             {it.answer && (
               <section className="card">
-                {it.answer.inChapter && it.answer.answer && <h2 style={{ fontSize: 20 }}>{it.answer.answer}</h2>}
+                {it.answer.answer && !['greeting', 'off_topic'].includes(it.answer.kind) && <h2 style={{ fontSize: 20 }}>{it.answer.answer}</h2>}
                 <ol className="steps">
                   {it.answer.steps.map((s, j) => (
                     <li key={j}>{it.answer.steps.length > 1 && <span className="n">{j + 1}</span>}<span>{s}</span></li>
                   ))}
                 </ol>
                 {it.answer.quote && <p className="source" style={{ paddingTop: 10, borderTop: '1px dashed var(--line-strong)' }}>From page {it.answer.page}: "{it.answer.quote}"</p>}
+                {it.answer.kind === 'general' && <p className="small muted" style={{ paddingTop: 10, borderTop: '1px dashed var(--line-strong)' }}>This isn't in your book, so check it with your teacher too.</p>}
+                {it.answer.otherChapter && (
+                  <button type="button" className="btn haldi" onClick={() => go('reader', { chapter: it.answer.otherChapter.id, page: it.answer.otherChapter.page || 0 })}>
+                    Read {it.answer.otherChapter.subjectName} chapter {it.answer.otherChapter.number}: {it.answer.otherChapter.title}
+                  </button>
+                )}
                 {it.answer.followUps?.length > 0 && i === items.length - 1 && (
                   <div className="chips">
                     {it.answer.followUps.map((f) => (
@@ -93,7 +99,7 @@ export default function Doubt({ profile, params, go, back }) {
                     ))}
                   </div>
                 )}
-                {it.reported ? (
+                {it.answer.kind === 'greeting' ? null : it.reported ? (
                   <p className="small muted" role="status">Thanks. Your teacher will check this answer.</p>
                 ) : (
                   <button type="button" className="btn link" onClick={() => report(i)}>This answer looks wrong</button>
@@ -108,7 +114,7 @@ export default function Doubt({ profile, params, go, back }) {
         <label htmlFor="doubt" className="tiny muted">Don't type your name or phone number.</label>
         <div className="composer">
           <input id="doubt" className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder="Type your doubt" maxLength={300} autoComplete="off" />
-          <button type="submit" className="send" aria-label="Send doubt" disabled={busy || text.trim().length < 3}>
+          <button type="submit" className="send" aria-label="Send doubt" disabled={busy || text.trim().length < 2}>
             <Icon name="send" />
           </button>
         </div>

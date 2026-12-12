@@ -53,6 +53,14 @@ describe('validateDoubt', () => {
   it('rejects empty steps', () => expect(validateDoubt({ ...good, steps: [] })).toBeNull());
   it('limits follow ups to 3', () => expect(validateDoubt({ ...good, follow_ups: ['a', 'b', 'c', 'd'] }).followUps).toHaveLength(3));
   it('drops a page number outside the chapter', () => expect(validateDoubt({ ...good, page: 9 }).page).toBeNull());
+  it('treats an old-style answer without kind as a chapter answer', () => expect(validateDoubt(good).kind).toBe('chapter'));
+  it('keeps a known kind and drops page and quote outside the chapter', () =>
+    expect(validateDoubt({ ...good, kind: 'general' })).toMatchObject({ kind: 'general', inChapter: false, page: null, quote: null }));
+  it('accepts another chapter only if it exists', () => {
+    expect(validateDoubt({ ...good, kind: 'other_chapter', other_chapter: 'ch2' }, 4, ['ch2'])).toMatchObject({ kind: 'other_chapter', otherChapter: 'ch2' });
+    expect(validateDoubt({ ...good, kind: 'other_chapter', other_chapter: 'made-up' }, 4, ['ch2'])).toMatchObject({ kind: 'general', otherChapter: null });
+  });
+  it('maps an unknown kind using in_chapter', () => expect(validateDoubt({ ...good, kind: 'banana', in_chapter: false }).kind).toBe('off_topic'));
 });
 
 describe('parseJsonLoose', () => {

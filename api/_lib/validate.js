@@ -69,11 +69,17 @@ export function validateExplain(o) {
   return { explanation, analogy, remember, quote: str(o.quote) || null, page: Number.isInteger(o.page) ? o.page : null };
 }
 
-export function validateDoubt(o, pageCount = 4) {
+export const DOUBT_KINDS = ['chapter', 'other_chapter', 'general', 'greeting', 'off_topic'];
+
+export function validateDoubt(o, pageCount = 4, chapterIds = []) {
   if (!o || typeof o !== 'object') return null;
   const steps = Array.isArray(o.steps) ? o.steps.map(str).filter(Boolean).slice(0, 5) : [];
   if (!steps.length || steps.some((s) => words(s) > 45)) return null;
-  const page = Number.isInteger(o.page) && o.page >= 1 && o.page <= pageCount ? o.page : null;
+  let kind = DOUBT_KINDS.includes(o.kind) ? o.kind : o.in_chapter === false ? 'off_topic' : 'chapter';
+  const otherChapter = kind === 'other_chapter' && chapterIds.includes(o.other_chapter) ? o.other_chapter : null;
+  if (kind === 'other_chapter' && !otherChapter) kind = 'general';
+  const inChapter = kind === 'chapter';
+  const page = inChapter && Number.isInteger(o.page) && o.page >= 1 && o.page <= pageCount ? o.page : null;
   const followUps = Array.isArray(o.follow_ups) ? o.follow_ups.map(str).filter(Boolean).slice(0, 3) : [];
-  return { inChapter: o.in_chapter !== false, steps, answer: str(o.answer), page, quote: str(o.quote) || null, followUps };
+  return { kind, inChapter, steps, answer: str(o.answer), page, quote: inChapter ? str(o.quote) || null : null, otherChapter, followUps };
 }
